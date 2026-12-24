@@ -85,3 +85,9 @@ def test_fun_threshold_not_used_in_calibration(samples):
 def test_wheel_lift_not_used_in_calibration(samples):
     """Owners: a wheel often lifts at speed, and 15-20 knots is when it gets very fast."""
     assert 12 <= np.median([compare.score(s)["wheel can lift, kn"] for s, _ in samples[:15]]) <= 18
+
+
+def test_best_angle_moves_away_from_the_wind_as_it_strengthens(samples):
+    s, angles = samples[0][0], range(60, 141, 10)
+    best = [max(angles, key=lambda a: m.steady_speed(s, w, a)[0]) for w in (10, 15, 20)]
+    assert best == sorted(best)

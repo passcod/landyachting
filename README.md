@@ -6,6 +6,7 @@ sails or other modifications would make. The main aim is having fun in less
 wind, and in more wind directions.
 
 - [Results](docs/results.md): current performance, modifications, wind directions
+- [Polar diagrams](docs/polars.md): speed at every angle to the wind
 - [Observations](docs/observations.md): what the owners have seen, and how each point is used
 - [Measurements](docs/measurements.md): where the dimensions come from
 - [Videos](docs/videos.md): measured speeds, and how far the sail twists
@@ -21,6 +22,7 @@ pip install -e '.[dev]'
 python -m landyacht weight     # weight estimate, part by part
 python -m landyacht calibrate  # refit to the observations (about a minute)
 python -m landyacht report     # rewrite docs/results.md (about a minute)
+python -m landyacht polars     # redraw the polar diagrams
 pytest
 ```
 
