@@ -10,7 +10,8 @@ from . import model as m
 ANGLES = np.arange(0, 181, 10)
 WINDS = (10, 12, 15, 20)
 RADII = (2.5, 6.0)  # m, from the pilots' tight and fast turns
-MAX_G = 0.6  # assumed most sideways grip on sand; sets the entry speed
+GRIPS = (0.4, 0.6)  # assumed most sideways grip on sand, in g: the likely range
+SLIDE = 20.0  # assumed degrees the kart points inside its path while sliding
 START = 81.0  # degrees off the wind, sailing along the beach in a SW wind
 DT = 0.02
 
@@ -23,19 +24,30 @@ def heading_off_wind(turned, gybe):
     return a if a <= 180 else 360 - a
 
 
-def turn(net_by_angle, mass, v, radius, gybe):
-    """Speed (m/s) leaving a 180 degree turn and seconds taken; speed 0 if it stalls."""
-    turned = t = 0.0
+def turn(net_by_angle, mass, v, radius, gybe, grip):
+    """Sail a 180 degree turn, sliding wide while too fast for the grip.
+
+    Returns the speed leaving it (m/s, 0 if the kart stops), seconds taken, seconds
+    spent sliding and how far across the path is (m).
+    """
+    turned = t = slid = across = 0.0
     while turned < 180:
         if v < 0.3 or t > 20:
-            return 0.0, t
+            return 0.0, t, slid, across
         a = heading_off_wind(turned, gybe) / 10
         k = min(int(a), len(ANGLES) - 2)
         lo, hi = (np.interp(v, m.V_GRID, net_by_angle[j]) for j in (k, k + 1))
-        v += (lo + (a - k) * (hi - lo)) / mass * DT
-        turned += np.degrees(v / radius * DT)
+        push = (lo + (a - k) * (hi - lo)) / mass
+        sideways = v**2 / radius
+        if sideways > grip * m.G:
+            sideways = grip * m.G
+            push -= sideways * np.sin(np.radians(SLIDE))
+            slid += DT
+        across += v * np.sin(np.radians(turned)) * DT
+        turned += np.degrees(sideways / v * DT)
+        v = max(v + push * DT, 0.01)
         t += DT
-    return v, t
+    return v, t, slid, across
 
 
 def _score(setup):
@@ -44,20 +56,24 @@ def _score(setup):
         nets = [m.net_force(setup, w, max(a, 1), m.V_GRID)[0] for a in ANGLES]
         cruise = m.steady_speed(setup, w, START)[0] / 3.6
         for r in RADII:
-            v = min(cruise, (MAX_G * m.G * r) ** 0.5)
-            tack, gybe = (turn(nets, setup.mass, v, r, g) for g in (False, True))
-            out[w, r] = (cruise * 3.6, v * 3.6, tack[0] * 3.6, gybe[0] * 3.6, tack[1], gybe[1])
+            for grip in GRIPS:
+                tack, gybe = (turn(nets, setup.mass, cruise, r, g, grip) for g in (False, True))
+                out[w, r, grip] = (cruise * 3.6, tack[0] * 3.6, gybe[0] * 3.6, *tack[1:], gybe[1])
     return out
 
 
 def write(jobs=4):
     results = compare._map(_score, [s for s, _ in calibrate.read()], jobs)
+    digits = (0, 0, 0, 1, 1, 0, 1)
     rows = [
-        [f"{w} kn", f"{2 * r:.0f} m"] + [compare.cell([x[w, r][i] for x in results], 1 if i > 3 else 0) for i in range(6)]
+        [f"{w} kn", f"{2 * r:.0f} m", f"{grip} g"]
+        + [compare.cell([x[w, r, grip][i] for x in results], d) for i, d in enumerate(digits)]
         for r in RADII
         for w in WINDS
+        for grip in GRIPS
     ]
-    head = ["Wind", "Turn diameter", "km/h before", "km/h entering", "km/h after tack", "km/h after gybe", "tack, s", "gybe, s"]
+    head = ["Wind", "Steered diameter", "Grip", "km/h before", "km/h after tack", "km/h after gybe",
+            "tack, s", "of which sliding, s", "tack's real width, m", "gybe, s"]
     path = Path(__file__).resolve().parent.parent / "docs" / "turns.md"
     path.write_text(f"""# Turning around
 
@@ -69,9 +85,13 @@ means the kart stopped partway.
 
 {compare.table(head, rows)}
 
-The entry speed is limited to {MAX_G} g sideways, an assumed grip limit for tyres on sand.
-Not included: extra drag from the steered wheel, the sail swinging across, and
-tipping in the turn. Real karts therefore lose somewhat more speed than this.
+The kart enters at full speed. Where that is too fast for the grip, it slides: the
+path runs wider than steered and the sideways tyres slow it, until it grips again.
+The grip limits and the {SLIDE:.0f}° the kart points inside its path are assumptions.
+Seconds are for the path to turn right round. The nose gets there sooner in a slide.
+
+Not included: slowing down first by easing the sail, extra drag from the steered
+wheel, the sail swinging across, and tipping.
 """)
 
 

@@ -6,17 +6,29 @@ A half turn from one run along the beach to the next, in a SW wind. Tacking turn
 the nose through the wind; gybing turns the back through it. An "after" speed of 0
 means the kart stopped partway.
 
-| Wind | Turn diameter | km/h before | km/h entering | km/h after tack | km/h after gybe | tack, s | gybe, s |
-|---|---|---|---|---|---|---|---|
-| 10 kn | 5 m | 13 (6–21) | 13 (6–14) | 11 (3–12) | 11 (6–12) | 2.4 (2.3–4.9) | 2.3 (2.2–4.8) |
-| 12 kn | 5 m | 25 (14–27) | 14 | 12 (11–13) | 13 (12–13) | 2.2 (2.2–2.3) | 2.1 (2.1–2.2) |
-| 15 kn | 5 m | 30 (27–31) | 14 | 13 (12–14) | 14 | 2.2 (2.1–2.2) | 2.0 (2.0–2.1) |
-| 20 kn | 5 m | 33 (31–35) | 14 | 14 (13–15) | 17 (16–17) | 2.1 (2.1–2.2) | 1.8 (1.8–1.9) |
-| 10 kn | 12 m | 13 (6–21) | 13 (6–21) | 8 (0–15) | 9 (5–17) | 6.7 (4.0–12.1) | 6.2 (3.6–12.0) |
-| 12 kn | 12 m | 25 (14–27) | 21 (14–21) | 16 (9–17) | 18 (10–19) | 3.8 (3.8–6.5) | 3.5 (3.4–5.7) |
-| 15 kn | 12 m | 30 (27–31) | 21 | 17 (16–18) | 19 (18–20) | 3.8 (3.6–3.9) | 3.3 (3.2–3.4) |
-| 20 kn | 12 m | 33 (31–35) | 21 | 18 (17–19) | 23 (22–24) | 3.8 (3.6–4.0) | 3.0 (3.0–3.1) |
+| Wind | Steered diameter | Grip | km/h before | km/h after tack | km/h after gybe | tack, s | of which sliding, s | tack's real width, m | gybe, s |
+|---|---|---|---|---|---|---|---|---|---|
+| 10 kn | 5 m | 0.4 g | 13 (6–21) | 9 (3–10) | 10 (6–10) | 3.1 (2.9–4.9) | 0.4 (0.0–1.6) | 5 (5–6) | 3.1 (2.7–4.8) |
+| 10 kn | 5 m | 0.6 g | 13 (6–21) | 11 (3–12) | 11 (6–12) | 2.4 (2.3–4.9) | 0.0 (0.0–0.9) | 5 | 2.4 (2.2–4.8) |
+| 12 kn | 5 m | 0.4 g | 25 (14–27) | 11 (9–11) | 11 (10–11) | 3.3 (3.0–3.5) | 2.1 (0.6–2.4) | 8 (5–9) | 3.4 (2.8–3.6) |
+| 12 kn | 5 m | 0.6 g | 25 (14–27) | 13 (11–13) | 13 (12–13) | 2.5 (2.4–2.6) | 1.3 (0.0–1.4) | 6 (5–7) | 2.5 (2.2–2.7) |
+| 15 kn | 5 m | 0.4 g | 30 (27–31) | 11 | 11 | 3.6 (3.5–3.8) | 2.8 (2.3–3.1) | 10 (9–11) | 4.0 (3.7–4.2) |
+| 15 kn | 5 m | 0.6 g | 30 (27–31) | 14 (13–14) | 14 | 2.7 (2.6–2.7) | 1.7 (1.4–1.9) | 8 (7–8) | 2.8 (2.6–2.9) |
+| 20 kn | 5 m | 0.4 g | 33 (31–35) | 11 | 13 (12–14) | 3.9 (3.7–4.1) | 3.4 (2.9–3.8) | 11 (10–13) | 4.8 (4.3–5.0) |
+| 20 kn | 5 m | 0.6 g | 33 (31–35) | 14 | 14 | 2.8 (2.7–3.0) | 2.1 (1.7–2.4) | 9 (8–10) | 3.2 (2.9–3.3) |
+| 10 kn | 12 m | 0.4 g | 13 (6–21) | 8 (0–12) | 9 (5–14) | 6.7 (4.9–12.0) | 0.0 (0.0–0.7) | 12 (5–12) | 6.2 (4.4–12.0) |
+| 10 kn | 12 m | 0.6 g | 13 (6–21) | 8 (0–15) | 9 (5–17) | 6.7 (4.0–12.0) | 0.0 | 12 (5–12) | 6.2 (3.6–12.0) |
+| 12 kn | 12 m | 0.4 g | 25 (14–27) | 13 (9–14) | 14 (10–15) | 4.9 (4.8–6.5) | 1.3 (0.0–1.5) | 13 (12–13) | 4.5 (4.5–5.7) |
+| 12 kn | 12 m | 0.6 g | 25 (14–27) | 16 (9–17) | 18 (10–19) | 3.9 (3.8–6.5) | 0.5 (0.0–0.7) | 12 | 3.5 (3.5–5.7) |
+| 15 kn | 12 m | 0.4 g | 30 (27–31) | 15 (14–16) | 16 (15–17) | 4.9 (4.8–5.0) | 1.8 (1.5–2.1) | 14 (13–14) | 4.7 (4.6–4.8) |
+| 15 kn | 12 m | 0.6 g | 30 (27–31) | 17 (16–18) | 19 (18–20) | 3.9 (3.8–4.0) | 1.0 (0.7–1.1) | 12 (12–13) | 3.6 (3.5–3.6) |
+| 20 kn | 12 m | 0.4 g | 33 (31–35) | 17 (16–17) | 17 (17–18) | 5.1 (5.0–5.2) | 2.2 (1.9–2.5) | 15 (14–16) | 5.0 (4.7–5.2) |
+| 20 kn | 12 m | 0.6 g | 33 (31–35) | 19 (17–20) | 21 | 4.0 (3.9–4.1) | 1.3 (1.0–1.5) | 13 (13–14) | 3.6 (3.5–3.7) |
 
-The entry speed is limited to 0.6 g sideways, an assumed grip limit for tyres on sand.
-Not included: extra drag from the steered wheel, the sail swinging across, and
-tipping in the turn. Real karts therefore lose somewhat more speed than this.
+The kart enters at full speed. Where that is too fast for the grip, it slides: the
+path runs wider than steered and the sideways tyres slow it, until it grips again.
+The grip limits and the 20° the kart points inside its path are assumptions.
+Seconds are for the path to turn right round. The nose gets there sooner in a slide.
+
+Not included: slowing down first by easing the sail, extra drag from the steered
+wheel, the sail swinging across, and tipping.

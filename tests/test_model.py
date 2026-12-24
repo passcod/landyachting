@@ -94,8 +94,14 @@ def test_best_angle_moves_away_from_the_wind_as_it_strengthens(samples):
 
 
 def test_gybing_keeps_more_speed_than_tacking(samples):
-    _, _, tack, gybe, *_ = turns._score(samples[0][0])[12, 2.5]
+    _, tack, gybe, *_ = turns._score(samples[0][0])[12, 2.5, 0.6]
     assert gybe > tack > 0
+
+
+def test_less_grip_means_a_wider_turn():
+    nets = [np.zeros_like(m.V_GRID)] * len(turns.ANGLES)
+    widths = [turns.turn(nets, 100, 8.0, 2.5, False, grip)[3] for grip in (0.4, 0.6, 5.0)]
+    assert widths[0] > widths[1] > widths[2] == pytest.approx(5.0, abs=0.1)
 
 
 def test_new_sail_shapes_add_the_drawn_area(setup):
