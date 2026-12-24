@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# keep beach photos (people, number plates) out of the repo by default
+*.jpg
+*.jpeg
+*.png

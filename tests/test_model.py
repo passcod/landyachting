@@ -1,0 +1,73 @@
+import numpy as np
+import pytest
+
+from landyacht import calibrate, compare
+from landyacht import model as m
+from landyacht.kart import load, part_mass, weigh
+
+
+@pytest.fixture(scope="module")
+def samples():
+    return calibrate.read()
+
+
+@pytest.fixture(scope="module")
+def setup(samples):
+    return samples[0][0]
+
+
+def test_tube_mass_matches_hand_calculation():
+    tube = dict(shape="tube", od=0.02, wall=0.001, length=1.0, material="steel")
+    assert part_mass(tube, {"steel": 7900}) == pytest.approx(0.4715, abs=1e-3)
+
+
+def test_weight_and_balance_are_plausible():
+    mass, sd, x, z = weigh(load())
+    assert 15 < mass < 30 and 0 < sd < 5
+    assert 0 < x < load()["geometry"]["wheelbase"]["value"]
+
+
+def test_sail_area_and_cut(setup):
+    s = setup.but(area=3.79, chord_scale=1.0)
+    assert s.sail_area == pytest.approx(3.79)
+    assert s.but(foot_raise=0.31).sail_area == pytest.approx(3.79 * 0.90, rel=0.01)
+
+
+def test_coefficients_limits():
+    cl, cd = m.coefficients(np.array([-10.0, 0.0, 12.0, 90.0]), 4.0, 1.25, 0.06)
+    assert cl[0] == pytest.approx(0, abs=0.02) and cl[1] == pytest.approx(0, abs=0.02)
+    assert cl[2] > 0.8  # attached
+    assert cl[3] == pytest.approx(0, abs=0.01) and cd[3] == pytest.approx(1.26, abs=0.02)
+
+
+def test_no_wind_means_no_drive(setup):
+    assert m.steady_speed(setup, 0.01, 90)[0] == 0
+    assert m.min_wind(setup, 0) == float("inf")  # can't sail straight into it
+
+
+def test_off_wind():
+    assert m.off_wind(144.4, 225) == pytest.approx(80.6)
+    assert m.off_wind(324.4, 225) == pytest.approx(99.4)
+    assert m.off_wind(350, 10) == pytest.approx(20)
+
+
+def test_uphill_and_heavier_need_more_wind(setup):
+    base = m.min_wind(setup, 100)
+    assert m.min_wind(setup, 100, slope=0.02) > base
+    assert m.min_wind(setup.but(pilot_mass=setup.pilot_mass + 40), 100) > base
+
+
+def test_more_boom_never_reduces_standing_drive(setup):
+    force = [m.aero(setup.but(boom_max=b), 10, 100, 0.0)[0][0] for b in (18, 36, 72)]
+    assert force == sorted(force)
+
+
+def test_saved_samples_agree_with_observations(samples):
+    assert len(samples) >= 50
+    assert all(calibrate.agrees(s, site) for s, site in samples)
+
+
+def test_fun_threshold_not_used_in_calibration(samples):
+    """Owners: with a pilot it 'starts being fun' at 11-12 knots. Not fitted to."""
+    winds = [compare.score(s)["15 km/h, kn"] for s, _ in samples[:30]]
+    assert 10.5 <= np.median(winds) <= 12.5

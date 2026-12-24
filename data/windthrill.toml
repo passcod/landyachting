@@ -1,0 +1,202 @@
+# One Windthrill kart. Both karts are assumed identical apart from sail colour.
+#
+# Axes: x forward from the rear axle, y to the side, z up from the ground.
+# Units: metres, kilograms, degrees.
+# `sd` is one standard deviation. `source` is one of:
+#   photo  measured from photos (docs/measurements.md)
+#   owner  stated by the owner
+#   guess  a typical value; replace when measured
+
+[geometry]
+wheelbase        = { value = 2.00, sd = 0.05, source = "photo" }
+track            = { value = 1.43, sd = 0.04, source = "photo" }  # rear wheel centres
+frame_width      = { value = 0.75, sd = 0.02, source = "photo" }  # at the rear axle
+frame_apex_x     = { value = 1.63, sd = 0.04, source = "photo" }
+frame_z          = { value = 0.25, sd = 0.03, source = "photo" }
+wheel_diameter   = { value = 0.405, sd = 0.01, source = "guess" } # 4.00-8 tyre; sets the photo scale
+mast_x           = { value = 1.05, sd = 0.05, source = "photo" }
+mast_rake        = { value = 5.0, sd = 1.0, source = "photo" }    # leaning aft
+mast_top_z       = { value = 4.90, sd = 0.10, source = "photo" }
+strut_collar_z   = { value = 1.23, sd = 0.04, source = "photo" }
+boom_pivot_z     = { value = 0.77, sd = 0.03, source = "photo" }
+boom_length      = { value = 1.63, sd = 0.04, source = "photo" }
+
+[sail]
+# Chord (luff to leech, including the sock) by height, on the boom's mid-line.
+heights = [1.00, 2.00, 2.70, 3.50, 4.30, 4.80]
+chords  = [1.25, 1.21, 1.09, 0.92, 0.74, 0.51]
+foot_z  = 1.03
+head_z  = 4.88
+area    = { value = 3.79, sd = 0.18, source = "photo" }  # chords are scaled to match
+
+[boom]
+# Limit each side. The struts stop it. Owner: 35-40 degrees in total.
+max_angle = { value = 18.5, sd = 1.0, source = "owner" }
+
+[pilot]
+mass = { value = 80.0, sd = 5.0, source = "owner" }  # 70-90 kg
+x = 0.20
+z = 0.50
+
+# Parts. Either `mass`, or a tube/bar/plate worked out from its size and material.
+# tube: od, wall, length.  rect: w, h, wall, length.  plate: area, wall.
+# `sd` is relative: it mostly reflects unknown wall thickness.
+
+[[part]]
+name = "frame side beams"
+shape = "rect"
+w = 0.05
+h = 0.02
+wall = 0.002
+length = 1.75
+count = 2
+material = "aluminium"
+x = 0.80
+z = 0.25
+sd = 0.25
+
+[[part]]
+name = "rear axle tube"
+shape = "tube"
+od = 0.040
+wall = 0.0025
+length = 0.79
+material = "aluminium"
+x = 0.0
+z = 0.22
+sd = 0.25
+
+[[part]]
+name = "axle shafts"
+shape = "tube"
+od = 0.030
+wall = 0.003
+length = 0.60
+count = 2
+material = "carbon"
+x = 0.0
+z = 0.20
+sd = 0.30
+
+[[part]]
+name = "rear wheels with tyres"
+mass = 2.3
+count = 2
+x = 0.0
+z = 0.20
+sd = 0.20
+
+[[part]]
+name = "front wheel with tyre"
+mass = 2.3
+x = 2.0
+z = 0.20
+sd = 0.20
+
+[[part]]
+name = "front fork"
+shape = "tube"
+od = 0.020
+wall = 0.001
+length = 0.90
+material = "steel"
+x = 1.85
+z = 0.20
+sd = 0.25
+
+[[part]]
+name = "steering bar and handle"
+shape = "tube"
+od = 0.020
+wall = 0.002
+length = 1.60
+material = "aluminium"
+x = 1.15
+z = 0.45
+sd = 0.30
+
+[[part]]
+name = "mast stub"
+shape = "tube"
+od = 0.048
+wall = 0.0025
+length = 1.15
+material = "aluminium"
+x = 1.00
+z = 0.80
+sd = 0.25
+
+[[part]]
+name = "frame plates"
+shape = "plate"
+area = 0.12
+wall = 0.0025
+material = "aluminium"
+x = 1.15
+z = 0.26
+sd = 0.40
+
+[[part]]
+name = "mast struts"
+shape = "tube"
+od = 0.022
+wall = 0.002
+length = 1.39
+count = 2
+material = "aluminium"
+x = 0.53
+z = 0.75
+sd = 0.25
+
+[[part]]
+name = "carbon mast"
+shape = "tube"
+od = 0.040
+wall = 0.002
+length = 4.40
+material = "carbon"
+x = 0.75
+z = 2.90
+sd = 0.25
+
+[[part]]
+name = "boom"
+shape = "tube"
+od = 0.0225
+wall = 0.002
+length = 1.63
+material = "aluminium"
+x = 0.25
+z = 1.03
+sd = 0.20
+
+[[part]]
+name = "sail and battens"
+mass = 1.5
+x = 0.35
+z = 2.70
+sd = 0.25
+
+[[part]]
+name = "seat hoop, fabric and crossbar"
+mass = 1.7
+x = -0.05
+z = 0.50
+sd = 0.25
+
+[[part]]
+name = "bearings, clamps, bolts, ropes and blocks"
+mass = 1.7
+x = 0.40
+z = 0.50
+sd = 0.35
+
+[materials]
+aluminium = 2700.0
+carbon = 1600.0
+steel = 7900.0
+
+[site]
+# Baylys Beach to Glinks Gully, from elevation tiles; straight to within 1-2 degrees.
+beach_bearing = 144.4  # towards Glinks Gully; the way back is 324.4
+run_length_km = 17.3
