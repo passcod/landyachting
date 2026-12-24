@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from landyacht import calibrate, compare
+from landyacht import turns, calibrate, compare
 from landyacht import model as m
 from landyacht.kart import load, part_mass, weigh
 
@@ -91,3 +91,8 @@ def test_best_angle_moves_away_from_the_wind_as_it_strengthens(samples):
     s, angles = samples[0][0], range(60, 141, 10)
     best = [max(angles, key=lambda a: m.steady_speed(s, w, a)[0]) for w in (10, 15, 20)]
     assert best == sorted(best)
+
+
+def test_gybing_keeps_more_speed_than_tacking(samples):
+    _, _, tack, gybe, *_ = turns._score(samples[0][0])[12, 2.5]
+    assert gybe > tack > 0

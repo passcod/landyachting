@@ -64,7 +64,17 @@ softer sand is therefore also harder to stop, which matters for bigger sails.
 
 ## Turning
 
-Karts can tip in a turn taken too fast. The model doesn't include turning, but a
-rough sum shows the size of it. A turn at 0.45 g, such as 15 km/h around a 4 m
-radius, uses about a third of the kart's resistance to tipping. That would let
-a wheel lift in about 20% less wind than when going straight.
+None of this was used for calibration. Results are in [turns.md](turns.md).
+
+| What the pilots see | Model |
+|---|---|
+| Light-wind turns are about 5 m across and take about 2 s | about 2–3 s |
+| Fast turns are 10–15 m across | 3–4 s for a 12 m half turn |
+| In light wind, gybing keeps speed better | yes; wide tacks at 10 knots sometimes stop |
+| In stronger wind, tacking slows the kart, which makes it safer | yes; it leaves the turn slower than after a gybe |
+| Strong-wind turns take less than 1 s | not for a whole half turn, which would need over 3 g. It fits the middle part, as the nose crosses the wind |
+
+Karts can tip in a turn taken too fast. As a rough sum, a turn at 0.45 g, such as
+15 km/h around a 4 m radius, uses about a third of the kart's resistance to
+tipping. When the turn throws the kart the same way as the sail is pushing it,
+a wheel can lift in about 20% less wind than when going straight.

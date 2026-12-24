@@ -7,6 +7,7 @@ wind, and in more wind directions.
 
 - [Results](docs/results.md): current performance, modifications, wind directions
 - [Polar diagrams](docs/polars.md): speed at every angle to the wind
+- [Turning around](docs/turns.md): tacking against gybing
 - [Observations](docs/observations.md): what the owners have seen, and how each point is used
 - [Measurements](docs/measurements.md): where the dimensions come from
 - [Videos](docs/videos.md): measured speeds, and how far the sail twists
@@ -23,6 +24,7 @@ python -m landyacht weight     # weight estimate, part by part
 python -m landyacht calibrate  # refit to the observations (about a minute)
 python -m landyacht report     # rewrite docs/results.md (about a minute)
 python -m landyacht polars     # redraw the polar diagrams
+python -m landyacht turns      # simulate turning around
 pytest
 ```
 
@@ -46,5 +48,5 @@ When a real measurement replaces a guess, edit `data/windthrill.toml`, then run
 - Strength. It says nothing about whether the mast, struts or wheels can take
   more load.
 - Sinking while parked. "Start unaided" is for a fresh stop only.
-- Turning, sideways sliding, gusts, and the gravity load shifting between wheels.
+- Tipping in turns, sideways sliding, gusts, and the gravity load shifting between wheels.
 - Exact sail shape. Lift and drag curves are generic ones for a thin sail.
