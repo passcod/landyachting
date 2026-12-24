@@ -124,3 +124,12 @@ The model doesn't include the mainsail sheltering or disturbing the front sail. 
 
 Sand probably gives 0.4-0.6 g of grip. Mast bending is for steady wind. A
 spinnaker that collapses and refills jerks the masthead much harder than this.
+
+## How big a code zero? Along the beach in a SW wind, best case
+
+| Size | Knots less for 15 km/h | km/h at 10 kn | Wheel can lift, kn | Front wheel grip needed at 10 kn, g | at 15 kn, g |
+|---|---|---|---|---|---|
+| 1.0 m² | 2.25 (1.75–2.75) | 23 (12–24) | 11 (10–12) | 0.28 (0.14–0.30) | 0.36 (0.30–0.39) |
+| 1.5 m² | 3.00 (2.50–3.50) | 24 (15–25) | 10 (9–11) | 0.36 (0.24–0.39) | 0.45 (0.42–0.49) |
+| 2.0 m² | 3.75 (3.25–4.25) | 24 (21–26) | 9 (9–11) | 0.43 (0.33–0.45) | 0.55 (0.48–0.59) |
+| 3.0 m² | 4.75 (4.25–5.50) | 24 (23–26) | 8 (8–9) | 0.59 (0.42–0.63) | 0.34 (0.25–0.67) |

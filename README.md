@@ -5,10 +5,13 @@ no longer exists). It works out how they sail now, and how much difference new
 sails or other modifications would make. The main aim is having fun in less
 wind, and in more wind directions.
 
+- **[Summary](docs/summary.md): every idea compared, start here**
 - [Results](docs/results.md): current performance, modifications, wind directions
 - [Polar diagrams](docs/polars.md): speed at every angle to the wind
 - [New sail shapes](docs/sails.md): longer foot, fuller top, or a jib
 - [Spinnaker](docs/spinnaker.md): a big light sail on a pole, for winds along the beach
+- [Wheels](docs/wheels.md): what rolling drag is worth
+- [Starting motor](docs/motor.md): push, energy and weight
 - [Turning around](docs/turns.md): tacking against gybing
 - [Observations](docs/observations.md): what the owners have seen, and how each point is used
 - [Measurements](docs/measurements.md): where the dimensions come from
@@ -29,6 +32,8 @@ python -m landyacht polars     # redraw the polar diagrams
 python -m landyacht turns      # simulate turning around
 python -m landyacht sails      # compare new sail shapes
 python -m landyacht spinnaker  # try a sail on a pole out front
+python -m landyacht wheels     # other wheels
+python -m landyacht motor      # a motor for starting
 pytest
 ```
 

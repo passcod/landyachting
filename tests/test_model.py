@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from landyacht import calibrate, compare, polars, sails, turns
+from landyacht import calibrate, compare, motor, polars, sails, turns, wheels
 from landyacht import model as m
 from landyacht.kart import load, part_mass, weigh
 
@@ -127,3 +127,14 @@ def test_polar_speed_matches_the_fine_grid(setup):
 def test_every_option_is_drawn_once():
     names = [n for _, _, names in polars.FAMILIES for n in names]
     assert sorted(names) == sorted(set(polars.OPTIONS) - {"current"})
+
+
+def test_motor_must_beat_the_drag_of_settled_wheels(setup):
+    assert motor.kick(setup, 150, 250, 0.20) is None
+    seconds, metres, wh = motor.kick(setup, 300, 500, 0.20)
+    assert seconds < 5 and wh < 1
+
+
+def test_bigger_wider_or_shared_wheels_sink_less():
+    assert wheels.sinkage() == 1
+    assert wheels.sinkage(0.55) < 1 and wheels.sinkage(width=0.2) < 1 and 2 * wheels.sinkage(load=0.5) < 1

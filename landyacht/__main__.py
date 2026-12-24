@@ -1,11 +1,11 @@
-"""python -m landyacht weight | calibrate | report | polars | turns | sails | spinnaker"""
+"""python -m landyacht weight | calibrate | report | polars | turns | sails | spinnaker | motor | wheels"""
 
 import sys
 from pathlib import Path
 
 import numpy as np
 
-from . import calibrate, compare, polars, sails, spinnaker, turns
+from . import calibrate, compare, motor, polars, sails, spinnaker, turns, wheels
 from .kart import load, part_mass, weigh
 
 
@@ -84,6 +84,8 @@ if __name__ == "__main__":
         "turns": turns.write,
         "sails": sails.write,
         "spinnaker": spinnaker.write,
+        "motor": motor.write,
+        "wheels": wheels.write,
     }
     if len(sys.argv) != 2 or sys.argv[1] not in commands:
         sys.exit(__doc__)
