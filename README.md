@@ -7,6 +7,7 @@ wind, and in more wind directions.
 
 - [Results](docs/results.md): current performance, modifications, wind directions
 - [Polar diagrams](docs/polars.md): speed at every angle to the wind
+- [New sail shapes](docs/sails.md): longer foot, fuller top, or a jib
 - [Turning around](docs/turns.md): tacking against gybing
 - [Observations](docs/observations.md): what the owners have seen, and how each point is used
 - [Measurements](docs/measurements.md): where the dimensions come from
@@ -25,6 +26,7 @@ python -m landyacht calibrate  # refit to the observations (about a minute)
 python -m landyacht report     # rewrite docs/results.md (about a minute)
 python -m landyacht polars     # redraw the polar diagrams
 python -m landyacht turns      # simulate turning around
+python -m landyacht sails      # compare new sail shapes
 pytest
 ```
 

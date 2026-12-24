@@ -1,11 +1,11 @@
-"""python -m landyacht weight | calibrate | report | polars | turns"""
+"""python -m landyacht weight | calibrate | report | polars | turns | sails"""
 
 import sys
 from pathlib import Path
 
 import numpy as np
 
-from . import calibrate, compare, polars, turns
+from . import calibrate, compare, polars, sails, turns
 from .kart import load, part_mass, weigh
 
 
@@ -76,7 +76,14 @@ means more of the beach width is usable, but also that soft sand is a weaker bra
 
 
 if __name__ == "__main__":
-    commands = {"weight": weight, "calibrate": run_calibration, "report": report, "polars": polars.draw, "turns": turns.write}
+    commands = {
+        "weight": weight,
+        "calibrate": run_calibration,
+        "report": report,
+        "polars": polars.draw,
+        "turns": turns.write,
+        "sails": sails.write,
+    }
     if len(sys.argv) != 2 or sys.argv[1] not in commands:
         sys.exit(__doc__)
     commands[sys.argv[1]]()

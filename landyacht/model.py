@@ -35,6 +35,10 @@ class Setup:
     cd_0: float = 0.06
     boom_max: float = 20.0  # degrees each side
     twist_max: float = 45.0  # how far the head can open beyond the boom, degrees
+    # small sail ahead of the mast, a triangle; none on the real kart
+    jib_area: float = 0.0
+    jib_foot_z: float = 0.5
+    jib_head_z: float = 3.0
     # kart and pilot
     kart_mass: float = 21.0
     kart_x: float = 0.7
@@ -109,6 +113,28 @@ def coefficients(alpha, aspect, cl_max, cd_0, depth=0.0, depth_lift=4.0):
     return cl_a * (1 - w) + cl_s * w, cd_a * (1 - w) + cd_s * w
 
 
+def _jib(s, apparent):
+    """Forward force and heeling moment of the jib at each speed, sheeted for most drive.
+
+    Its sheet isn't stopped by the struts. It ignores the mainsail, so it is optimistic:
+    in reality the two disturb each other, and the mainsail shelters it downwind.
+    """
+    edges = np.linspace(s.jib_foot_z, s.jib_head_z, 5)
+    z = (edges[1:] + edges[:-1]) / 2
+    height = s.jib_head_z - s.jib_foot_z
+    area = 2 * s.jib_area * (s.jib_head_z - z) / height**2 * np.diff(edges)
+    q, beta = apparent(z)
+    sheet = np.linspace(10, 60, 11)[:, None] + 10 * (z - z[0]) / height
+    alpha = np.degrees(beta)[:, None] - sheet[None]
+    cl, cd = coefficients(alpha, min(height**2 / s.jib_area, 4.0), s.cl_max, s.cd_0, 0.08, s.depth_lift)
+    sb, cb = np.sin(beta)[:, None], np.cos(beta)[:, None]
+    qa = (q * area)[:, None]
+    drive = (qa * (cl * sb - cd * cb)).sum(-1)
+    heel = (qa * (cl * cb + cd * sb) * z).sum(-1)
+    rows, best = np.arange(len(drive)), drive.argmax(axis=1)
+    return drive[rows, best][:, None], heel[rows, best][:, None]
+
+
 def aero(s, wind_kn, twa, v):
     """Best forward force (N) at each speed `v`, and whether tipping limits it.
 
@@ -140,6 +166,9 @@ def aero(s, wind_kn, twa, v):
     qa = (q * area)[:, None]
     drive = (qa * (cl * sb - cd * cb)).sum(-1)
     heel = (qa * (cl * cb + cd * sb) * z).sum(-1)
+    if s.jib_area:
+        jib_drive, jib_heel = _jib(s, apparent)
+        drive, heel = drive + jib_drive, heel + jib_heel
 
     ok = heel <= s.righting_moment
     rows = np.arange(len(v))

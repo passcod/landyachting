@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from landyacht import turns, calibrate, compare
+from landyacht import calibrate, compare, sails, turns
 from landyacht import model as m
 from landyacht.kart import load, part_mass, weigh
 
@@ -96,3 +96,12 @@ def test_best_angle_moves_away_from_the_wind_as_it_strengthens(samples):
 def test_gybing_keeps_more_speed_than_tacking(samples):
     _, _, tack, gybe, *_ = turns._score(samples[0][0])[12, 2.5]
     assert gybe > tack > 0
+
+
+def test_new_sail_shapes_add_the_drawn_area(setup):
+    longer = sails.reshape(setup, sails.SHAPES["foot 10 cm longer"][0])
+    assert longer.sail_area / setup.sail_area == pytest.approx(1.05, abs=0.01)
+
+
+def test_jib_adds_drive(setup):
+    assert m.aero(setup.but(jib_area=0.75), 10, 80, 3.0)[0][0] > m.aero(setup, 10, 80, 3.0)[0][0]
