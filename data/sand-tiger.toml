@@ -34,10 +34,10 @@ z = 0.75
 
 [[part]]
 name = "plywood hull, glass, glue and paint"
-mass = 27.0
+mass = 55.0  # from how it lifts: two people carry it, and it is hard work even for three
 x = 1.20
 z = 0.50
-sd = 0.30
+sd = 0.25
 
 [[part]]
 name = "wooden rear beam and its cable"
@@ -62,15 +62,11 @@ z = 0.25
 sd = 0.30
 
 [[part]]
-name = "mast"
-shape = "tube"
-od = 0.080
-wall = 0.0018
-length = 6.80
-material = "aluminium"
+name = "mast and its wires"
+mass = 13.0  # owner: about 15 kg, maybe a bit less
 x = 1.33
 z = 4.10
-sd = 0.25
+sd = 0.15
 
 [[part]]
 name = "boom"

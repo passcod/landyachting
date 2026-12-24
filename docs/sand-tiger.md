@@ -16,11 +16,13 @@ fit the **Paper Tiger**, a 14 ft New Zealand racing catamaran.
 | Boom | 2.75 m | 1.6 m |
 | Sail | 9.3 m² | 3.8 m² |
 | Boom swings out | about 80° | 20° |
-| Weight without pilot | about 84 kg (a guess) | about 21 kg |
+| Weight without pilot | about 117 kg (a rough estimate) | about 21 kg |
 
 ## How far to trust it
 
-The sizes come from photos, and are good to a few percent. The weight is guessed from the materials.
+The sizes come from photos, and are good to a few percent. The weight is a
+rough estimate from how it handles: two people carry the hull and three still find it hard
+work, turning the assembled yacht by its nose is a struggle for one, and the mast is about 15 kg or a bit less.
 Ground drag is borrowed from the Windthrill, which sails the same sand, and
 allowed to be 30% lower or higher.
 
@@ -46,19 +48,19 @@ In a second video it turns from Glinks towards Baylys through the wind (a tack),
 
 ## Against the Windthrill
 
-Medians, with 10th–90th percentile ranges, from 40 plausible yachts (41 drawn).
+Medians, with 10th–90th percentile ranges, from 40 plausible yachts (42 drawn).
 Each figure is for the worse of the two directions along the beach.
 
 | In a SW wind | Sand Tiger | Windthrill |
 |---|---|---|
-| keep going at 8 km/h, kn | 5.8 (5.0–6.5) | 9.8 (8.8–10.8) |
-| 15 km/h, kn | 7.0 (6.0–8.0) | 11.5 (10.5–12.8) |
-| start unaided, kn | 10.5 (9.0–12.5) | 15.8 (14.8–16.8) |
-| wheel can lift, kn | 11.0 (9.0–12.0) | 13.0 (11.0–15.0) |
-| km/h at 8 kn | 21 (15–27) | 4 (1–6) |
-| km/h at 10 kn | 30 (24–34) | 10 (6–13) |
+| keep going at 8 km/h, kn | 6.2 (5.5–7.2) | 9.8 (8.8–10.8) |
+| 15 km/h, kn | 7.8 (6.8–8.8) | 11.5 (10.5–12.8) |
+| start unaided, kn | 11.5 (9.8–13.8) | 15.8 (14.8–16.8) |
+| wheel can lift, kn | 12.0 (10.0–13.0) | 13.0 (11.0–15.0) |
+| km/h at 8 kn | 18 (13–23) | 4 (1–6) |
+| km/h at 10 kn | 28 (20–33) | 9 (6–13) |
 | km/h at 15 kn | 40 (36–43) | 29 (24–31) |
-| km/h at 20 kn | 45 (42–50) | 33 (30–35) |
+| km/h at 20 kn | 46 (42–50) | 33 (30–35) |
 
 ![Sand Tiger and Windthrill](sand-tiger-against-windthrill.svg)
 
@@ -68,34 +70,34 @@ Each figure is for the worse of the two directions along the beach.
 
 | Angle to wind | 6 kn | 8 kn | 10 kn | 15 kn | 20 kn |
 |---|---|---|---|---|---|
-| 30° | 0 | 2 | 5 | 12 | 13 |
-| 45° | 3 | 8 | 14 | 22 | 24 |
-| 60° | 7 | 15 | 23 | 30 | 34 |
-| 75° | 10 | 20 | 29 | 37 | 42 |
-| 90° | 11 | 23 | 32 | 43 | 50 |
-| 105° | 9 | 20 | 34 | 46 | 55 |
-| 120° | 6 | 15 | 26 | 49 | 59 |
-| 135° | 4 | 9 | 16 | 41 | 59 |
-| 150° | 3 | 6 | 9 | 20 | 35 |
-| 165° | 3 | 6 | 8 | 15 | 23 |
-| 180° | 3 | 5 | 8 | 14 | 21 |
+| 30° | 0 | 1 | 3 | 11 | 14 |
+| 45° | 2 | 7 | 11 | 23 | 25 |
+| 60° | 5 | 13 | 20 | 31 | 35 |
+| 75° | 7 | 17 | 26 | 38 | 43 |
+| 90° | 8 | 18 | 30 | 43 | 50 |
+| 105° | 7 | 16 | 28 | 47 | 55 |
+| 120° | 5 | 11 | 21 | 48 | 59 |
+| 135° | 3 | 7 | 12 | 34 | 59 |
+| 150° | 3 | 6 | 8 | 17 | 30 |
+| 165° | 3 | 5 | 8 | 14 | 21 |
+| 180° | 3 | 5 | 7 | 14 | 20 |
 
 ## Wind directions, km/h in 12 knots
 
 | Wind from | Leg | Sand Tiger | Windthrill |
 |---|---|---|---|
-| S | to Glinks | 12 (8–16) | 5 (2–6) |
-| S | to Baylys | 16 (12–22) | 8 (7–10) |
-| SSW | to Glinks | 27 (23–30) | 17 (10–19) |
-| SSW | to Baylys | 39 (29–45) | 11 (9–13) |
-| SW | to Glinks | 36 (32–39) | 23 (14–26) |
-| SW | to Baylys | 40 (36–44) | 22 (13–30) |
-| WSW | to Glinks | 40 (36–44) | 17 (13–30) |
-| WSW | to Baylys | 35 (31–38) | 23 (15–25) |
-| W | to Glinks | 34 (25–43) | 10 (9–12) |
-| W | to Baylys | 25 (21–27) | 15 (9–17) |
-| WNW | to Glinks | 13 (11–18) | 8 (7–9) |
-| WNW | to Baylys | 9 (6–12) | 3 (0–4) |
+| S | to Glinks | 10 (7–13) | 5 (1–6) |
+| S | to Baylys | 13 (11–18) | 8 (7–10) |
+| SSW | to Glinks | 26 (22–29) | 16 (9–19) |
+| SSW | to Baylys | 32 (24–42) | 11 (9–13) |
+| SW | to Glinks | 35 (31–39) | 23 (14–26) |
+| SW | to Baylys | 40 (31–43) | 19 (13–30) |
+| WSW | to Glinks | 39 (30–44) | 17 (13–30) |
+| WSW | to Baylys | 34 (30–37) | 22 (15–25) |
+| W | to Glinks | 29 (21–40) | 10 (9–12) |
+| W | to Baylys | 24 (19–28) | 15 (9–17) |
+| WNW | to Glinks | 12 (10–15) | 8 (7–9) |
+| WNW | to Baylys | 8 (5–10) | 3 (0–4) |
 
 ## More sail
 
@@ -103,15 +105,15 @@ Each figure is for the worse of the two directions along the beach.
 
 ## Weight
 
-About 84 kg, give or take 11, without the pilot.
+About 117 kg, give or take 15, without the pilot.
 
 | Part | kg |
 |---|---|
-| plywood hull, glass, glue and paint | 27 |
+| plywood hull, glass, glue and paint | 55 |
 | wooden rear beam and its cable | 17 |
 | rear wheels with tyres and hubs | 13 |
 | front wheel, fork and mudguard | 6 |
-| mast | 8 |
+| mast and its wires | 13 |
 | boom | 3 |
 | sail and battens | 5 |
 | seat, pedals, wires, ropes and blocks | 6 |
