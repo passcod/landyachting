@@ -135,8 +135,9 @@ All keep the current mast, foot height and boom angle limit.
 
 The first speeds are for a SW wind along the beach, the worse direction of the two.
 "Load on the mast" is the change in mainsail bending load at its foot in the same
-wind. The front wheel carries {100 * front:.0f}% of the weight, so where its share of the side
-force is well above that, it will skid before the rear wheels do.
+wind. The front wheel carries {100 * front:.0f}% of the weight at rest. Under way, the sails'
+forward pull presses it down further, so on a straight it should hold even with
+the jib (see [spinnaker.md](spinnaker.md)). It is most likely to skid in turns.
 
 ## Knots less wind to reach 15 km/h, by direction
 

@@ -39,6 +39,13 @@ class Setup:
     jib_area: float = 0.0
     jib_foot_z: float = 0.5
     jib_head_z: float = 3.0
+    # asymmetric spinnaker on a pole ahead of the front wheel; none on the real kart
+    kite_area: float = 0.0
+    kite_foot_z: float = 0.6
+    kite_head_z: float = 4.7
+    kite_depth: float = 0.18
+    kite_sheet: float = 35.0  # tightest angle, degrees: a spinnaker collapses closer to the wind
+    main_up: bool = True
     # kart and pilot
     kart_mass: float = 21.0
     kart_x: float = 0.7
@@ -113,26 +120,78 @@ def coefficients(alpha, aspect, cl_max, cd_0, depth=0.0, depth_lift=4.0):
     return cl_a * (1 - w) + cl_s * w, cd_a * (1 - w) + cd_s * w
 
 
-def _jib(s, apparent):
-    """Forward force and heeling moment of the jib at each speed, sheeted for most drive.
+def _apparent(s, wind_kn, twa, v, height):
+    """Dynamic pressure and apparent wind angle, by speed and height."""
+    t = np.radians(twa)
+    w = wind_kn * KNOT * np.log(height / s.z0) / np.log(s.wind_z / s.z0)
+    along = w * np.cos(t) + v[:, None]
+    across = np.broadcast_to(w * np.sin(t), along.shape)
+    return 0.5 * RHO * (along**2 + across**2), np.arctan2(across, along)
 
-    Its sheet isn't stopped by the struts. It ignores the mainsail, so it is optimistic:
-    in reality the two disturb each other, and the mainsail shelters it downwind.
-    """
-    edges = np.linspace(s.jib_foot_z, s.jib_head_z, 5)
-    z = (edges[1:] + edges[:-1]) / 2
-    height = s.jib_head_z - s.jib_foot_z
-    area = 2 * s.jib_area * (s.jib_head_z - z) / height**2 * np.diff(edges)
-    q, beta = apparent(z)
-    sheet = np.linspace(10, 60, 11)[:, None] + 10 * (z - z[0]) / height
-    alpha = np.degrees(beta)[:, None] - sheet[None]
-    cl, cd = coefficients(alpha, min(height**2 / s.jib_area, 4.0), s.cl_max, s.cd_0, 0.08, s.depth_lift)
+
+def _sail(s, wind, z, area, aspect, angles, depth):
+    """(drive, side force, heeling moment) of one sail, each by speed and trim."""
+    q, beta = wind(z)
+    alpha = np.degrees(beta)[:, None] - angles[None]
+    cl, cd = coefficients(alpha, aspect, s.cl_max, s.cd_0, depth, s.depth_lift)
     sb, cb = np.sin(beta)[:, None], np.cos(beta)[:, None]
     qa = (q * area)[:, None]
-    drive = (qa * (cl * sb - cd * cb)).sum(-1)
-    heel = (qa * (cl * cb + cd * sb) * z).sum(-1)
-    rows, best = np.arange(len(drive)), drive.argmax(axis=1)
-    return drive[rows, best][:, None], heel[rows, best][:, None]
+    side = qa * (cl * cb + cd * sb)
+    return np.array([(qa * (cl * sb - cd * cb)).sum(-1), side.sum(-1), (side * z).sum(-1)])
+
+
+def _main(s, wind):
+    z, area, twist = s.strips()
+    boom = np.linspace(0, s.boom_max, 9)
+    tw = np.linspace(0, s.twist_max, 5)
+    foot_depth = np.linspace(s.depth_min, s.depth_max, 1 if s.depth_min == s.depth_max else 3)
+    boom, tw, foot_depth = (a.reshape(-1, 1) for a in np.meshgrid(boom, tw, foot_depth))
+    depth = foot_depth * (1 - 0.6 * twist)  # the battens hold the upper sail flatter
+    aspect = (s.head_z - s.foot_z - s.foot_raise) ** 2 / area.sum()
+    return _sail(s, wind, z, area, aspect, boom + tw * twist, depth[None])
+
+
+def _headsail(s, wind, foot, head, area, taper, sheets, depth):
+    """A sail ahead of the mast. The struts don't stop its sheet.
+
+    It ignores the mainsail, so it is optimistic: in reality the two disturb each
+    other, and the mainsail shelters it downwind.
+    """
+    edges = np.linspace(foot, head, 6)
+    z = (edges[1:] + edges[:-1]) / 2
+    up = (z - foot) / (head - foot)
+    width = 1 - up if taper else np.sin(np.pi * (0.15 + 0.8 * up))  # triangle, or full in the middle
+    angles = np.asarray(sheets, float)[:, None] + 10 * up
+    return _sail(s, wind, z, area * width / width.sum(), min((head - foot) ** 2 / area, 4.0), angles, depth)
+
+
+def sail_forces(s, wind_kn, twa, v):
+    """Forces at the trim giving most drive without lifting a wheel.
+
+    Returns an array by sail (main, headsail), force (drive, side, heeling moment)
+    and speed, and whether tipping limits it.
+    """
+    v = np.atleast_1d(np.asarray(v, float))
+
+    def wind(z):
+        return _apparent(s, wind_kn, twa, v, z)
+
+    main = _main(s, wind) if s.main_up else np.zeros((3, len(v), 1))
+    if s.jib_area:
+        head = _headsail(s, wind, s.jib_foot_z, s.jib_head_z, s.jib_area, True, np.linspace(10, 60, 11), 0.08)
+    elif s.kite_area:
+        head = _headsail(s, wind, s.kite_foot_z, s.kite_head_z, s.kite_area, False, np.linspace(s.kite_sheet, 110, 13), s.kite_depth)
+    else:
+        head = np.zeros((3, len(v), 1))
+    n = head.shape[2]
+    drive, _, heel = (main[:, :, :, None] + head[:, :, None, :]).reshape(3, len(v), -1)
+
+    ok = np.abs(heel) <= s.righting_moment
+    rows = np.arange(len(v))
+    limited = ~ok[rows, drive.argmax(axis=1)]
+    best = np.where(ok, drive, -np.inf).argmax(axis=1)
+    best = np.where(ok.any(axis=1), best, np.abs(heel).argmin(axis=1))
+    return np.array([main[:, rows, best // n], head[:, rows, best % n]]), limited
 
 
 def aero(s, wind_kn, twa, v):
@@ -144,41 +203,9 @@ def aero(s, wind_kn, twa, v):
     to ease. If every trim would lift one, the least-tipping trim is used.
     """
     v = np.atleast_1d(np.asarray(v, float))
-    z, area, twist = s.strips()
-    t = np.radians(twa)
-
-    def apparent(height):
-        w = wind_kn * KNOT * np.log(height / s.z0) / np.log(s.wind_z / s.z0)
-        along = w * np.cos(t) + v[:, None]
-        across = np.broadcast_to(w * np.sin(t), along.shape)
-        return 0.5 * RHO * (along**2 + across**2), np.arctan2(across, along)
-
-    q, beta = apparent(z)  # speed x strip
-    boom = np.linspace(0, s.boom_max, 9)
-    tw = np.linspace(0, s.twist_max, 5)
-    foot_depth = np.linspace(s.depth_min, s.depth_max, 1 if s.depth_min == s.depth_max else 3)
-    boom, tw, foot_depth = (a.reshape(-1, 1) for a in np.meshgrid(boom, tw, foot_depth))
-    depth = foot_depth * (1 - 0.6 * twist)  # the battens hold the upper sail flatter
-    alpha = np.degrees(beta)[:, None, :] - (boom + tw * twist)[None]
-    aspect = (s.head_z - s.foot_z - s.foot_raise) ** 2 / area.sum()
-    cl, cd = coefficients(alpha, aspect, s.cl_max, s.cd_0, depth[None], s.depth_lift)
-    sb, cb = np.sin(beta)[:, None], np.cos(beta)[:, None]
-    qa = (q * area)[:, None]
-    drive = (qa * (cl * sb - cd * cb)).sum(-1)
-    heel = (qa * (cl * cb + cd * sb) * z).sum(-1)
-    if s.jib_area:
-        jib_drive, jib_heel = _jib(s, apparent)
-        drive, heel = drive + jib_drive, heel + jib_heel
-
-    ok = heel <= s.righting_moment
-    rows = np.arange(len(v))
-    limited = ~ok[rows, drive.argmax(axis=1)]
-    best = np.where(ok, drive, -np.inf).argmax(axis=1)
-    best = np.where(ok.any(axis=1), best, heel.argmin(axis=1))
-    drive = drive[rows, best]
-
-    q_b, beta_b = apparent(np.array([0.7]))
-    return drive - (q_b * s.cda * np.cos(beta_b))[:, 0], limited
+    sails, limited = sail_forces(s, wind_kn, twa, v)
+    q_b, beta_b = _apparent(s, wind_kn, twa, v, np.array([0.7]))
+    return sails[:, 0].sum(0) - (q_b * s.cda * np.cos(beta_b))[:, 0], limited
 
 
 def net_force(s, wind_kn, twa, v, slope=0.0):

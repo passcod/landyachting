@@ -17,6 +17,16 @@ WIND_COLOURS = ("#84b9f3", "#519ced", "#257de0", "#1b64be", "#0e3d7e")  # light 
 SETUP_COLOURS = ("#257de0", "#f47230", "#00b894")
 
 
+def plotting():
+    import matplotlib
+
+    matplotlib.use("svg")
+    matplotlib.rcParams.update({"svg.hashsalt": "landyacht", "font.family": "sans-serif", "svg.fonttype": "none"})
+    import matplotlib.pyplot as plt
+
+    return plt
+
+
 def _speeds(setup):
     """Speed in km/h, by setup, wind and angle."""
     return [
@@ -30,7 +40,7 @@ def _speeds(setup):
     ]
 
 
-def _axes(ax, top):
+def axes(ax, top):
     ax.set_theta_zero_location("N")
     ax.set_theta_direction(-1)
     ax.set_thetamin(0)
@@ -59,20 +69,30 @@ def _save(fig, name):
     fig.savefig(DOCS / f"{name}.svg", metadata={"Date": None})
 
 
+def pair(plt, file, title, lines):
+    """Two polars side by side. `lines` holds (label, {wind: speeds at ANGLES})."""
+    fig = plt.figure(figsize=(9.2, 6.9))
+    for i, wind in enumerate((10, 15)):
+        ax = fig.add_axes((-0.09 + 0.48 * i, 0.10, 0.68, 0.70), projection="polar")
+        axes(ax, 50)
+        for (label, speeds), colour in zip(lines, SETUP_COLOURS):
+            _line(ax, speeds[wind], colour, label)
+        fig.text(0.20 + 0.48 * i, 0.83, f"{wind} knots of wind", fontsize=11, fontweight="bold", color=INK)
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower left", bbox_to_anchor=(0.03, 0.01), ncols=3, frameon=False, labelcolor=INK, fontsize=9)
+    _title(fig, title, "Speed in km/h by angle to the wind, which blows from the top. Same scale in both.")
+    _save(fig, file)
+
+
 def draw(jobs=4):
-    import matplotlib
-
-    matplotlib.use("svg")
-    matplotlib.rcParams.update({"svg.hashsalt": "landyacht", "font.family": "sans-serif", "svg.fonttype": "none"})
-    import matplotlib.pyplot as plt
-
+    plt = plotting()
     setups = [s for s, _ in calibrate.read()][:40]
     mid = np.median(compare._map(_speeds, setups, jobs), axis=0)
     polar = dict(projection="polar")
 
     fig = plt.figure(figsize=(6.4, 7.4))
     ax = fig.add_axes((-0.17, 0.04, 1.0, 0.78), **polar)
-    _axes(ax, 50)
+    axes(ax, 50)
     for speeds, wind, colour in zip(mid[0], WINDS, WIND_COLOURS):
         _line(ax, speeds, colour, f"{wind} knots")
     legend = ax.legend(loc="center left", bbox_to_anchor=(0.99, 0.93), frameon=False, title="Wind", labelcolor=INK, reverse=True)
@@ -80,17 +100,8 @@ def draw(jobs=4):
     _title(fig, "How fast the current kart sails", "Speed in km/h by angle to the wind, which blows from the top.\nSteady speed after a push start, on firm level sand, with an 80 kg pilot.")
     _save(fig, "polar-current")
 
-    fig = plt.figure(figsize=(9.2, 6.9))
-    for i, wind in enumerate((10, 15)):
-        ax = fig.add_axes((-0.09 + 0.48 * i, 0.10, 0.68, 0.70), **polar)
-        _axes(ax, 50)
-        for speeds, name, colour in zip(mid, SETUPS, SETUP_COLOURS):
-            _line(ax, speeds[WINDS.index(wind)], colour, name[0].upper() + name[1:])
-        fig.text(0.20 + 0.48 * i, 0.83, f"{wind} knots of wind", fontsize=11, fontweight="bold", color=INK)
-    handles, labels = ax.get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower left", bbox_to_anchor=(0.03, 0.01), ncols=3, frameon=False, labelcolor=INK, fontsize=9)
-    _title(fig, "What more sail and a freer boom change", "Speed in km/h by angle to the wind, which blows from the top. Same scale in both.")
-    _save(fig, "polar-setups")
+    lines = [(name[0].upper() + name[1:], {w: v[WINDS.index(w)] for w in (10, 15)}) for name, v in zip(SETUPS, mid)]
+    pair(plt, "polar-setups", "What more sail and a freer boom change", lines)
 
     def block(k, winds):
         return compare.table(

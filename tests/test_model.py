@@ -111,3 +111,9 @@ def test_new_sail_shapes_add_the_drawn_area(setup):
 
 def test_jib_adds_drive(setup):
     assert m.aero(setup.but(jib_area=0.75), 10, 80, 3.0)[0][0] > m.aero(setup, 10, 80, 3.0)[0][0]
+
+
+def test_spinnaker_helps_downwind_but_collapses_upwind(setup):
+    kite = setup.but(kite_area=3.0)
+    assert m.steady_speed(kite, 12, 144)[0] > m.steady_speed(setup, 12, 144)[0] + 2
+    assert m.sail_forces(kite, 12, 40, 3.0)[0][1, 0, 0] <= 0
