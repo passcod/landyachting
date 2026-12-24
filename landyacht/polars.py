@@ -47,21 +47,21 @@ WIND_COLOURS = ("#84b9f3", "#519ced", "#257de0", "#1b64be", "#0e3d7e")  # light 
 SETUP_COLOURS = ("#257de0", "#f47230", "#00b894")
 
 
-def speed(s, wind, angle):
+def speed(s, wind, angle, grid=GRID):
     """Steady speed after a push (km/h), interpolated on a coarse grid."""
-    net, _ = m.net_force(s, wind, angle, GRID)
+    net, _ = m.net_force(s, wind, angle, grid)
     i = int(round(m.PUSH / 0.3))
     if net[i] > 0:
         stops = np.nonzero(net[i:] <= 0)[0]
         if not len(stops):
-            return GRID[-1] * 3.6
+            return grid[-1] * 3.6
         lo = i + stops[0] - 1
     else:
         goes = np.nonzero(net[: i + 1] > 0)[0]
         if not len(goes):
             return 0.0
         lo = goes[-1]
-    return (GRID[lo] + 0.3 * net[lo] / (net[lo] - net[lo + 1])) * 3.6
+    return (grid[lo] + 0.3 * net[lo] / (net[lo] - net[lo + 1])) * 3.6
 
 
 def _speeds(setup):

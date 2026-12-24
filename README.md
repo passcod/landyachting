@@ -6,6 +6,7 @@ sails or other modifications would make. The main aim is having fun in less
 wind, and in more wind directions.
 
 - **[Summary](docs/summary.md): every idea compared, start here**
+- **[The Sand Tiger](docs/sand-tiger.md): a separate model of a much bigger, wooden yacht**
 - [Results](docs/results.md): current performance, modifications, wind directions
 - [Polar diagrams](docs/polars.md): speed at every angle to the wind
 - [New sail shapes](docs/sails.md): longer foot, fuller top, or a jib
@@ -34,6 +35,7 @@ python -m landyacht sails      # compare new sail shapes
 python -m landyacht spinnaker  # try a sail on a pole out front
 python -m landyacht wheels     # other wheels
 python -m landyacht motor      # a motor for starting
+python -m landyacht sand-tiger # the bigger yacht (about a minute)
 pytest
 ```
 

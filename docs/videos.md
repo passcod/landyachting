@@ -41,8 +41,11 @@ gives speed relative to the camera's height. The front wheel gives that height:
 0.48–0.65 m.
 
 - Heading: southeast, with the sea on the right.
-- Wind: 8–10 knots, square onto the beach, gusting 14. Dry sand was blowing
-  across the beach, so it may have been stronger there than the archive says.
+- Wind: square onto the beach, **15 knots or more** by the owner's account. The
+  archive says 8–10, gusting 14, which is too low: at that the kart barely moves, and
+  dry sand was blowing across the beach. A weather archive averages over tens of
+  kilometres, so treat it as a rough guide only.
+- Not used for calibration, because the wind is uncertain.
 
 ## 20 July 2024, 14:33: two photos of both karts passing a runner
 

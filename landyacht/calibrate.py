@@ -39,12 +39,10 @@ OBSERVATIONS = {
         Observation("breakout_empty", 7, 10.5, "kn"),
         # "5 knots might be all that's needed to keep the cart rolling when it's empty"
         Observation("rolling_empty", 3, 7, "kn"),
-        # Two videos with measured speeds, on days with archived weather (docs/videos.md).
-        # Each is the wind at which the model does that speed.
+        # A video with a measured speed, on a day with archived weather (docs/videos.md).
+        # It is the wind at which the model does that speed.
         # 26 January 2026: 44 km/h; archive 17-19 knots, gusts 25.
         Observation("video_fast", 16, 26, "kn"),
-        # 8 March 2025: 19 km/h; archive 8-10 knots, gusts 14.
-        Observation("video_slow", 8, 14.5, "kn"),
     )
 }
 
@@ -98,7 +96,6 @@ def observe(setup, site):
     empty = setup.but(pilot_mass=0.0, cda=setup.cda * 0.5)
     yield "breakout_empty", m.breakout_wind(empty)
     yield "rolling_empty", m.min_wind(empty, 90, target_kmh=4, v0=4 / 3.6)
-    yield "video_slow", wind_for(setup, 19, 90, np.arange(6, 16, 0.5))
     yield "video_fast", wind_for(setup, 44, 118, np.arange(12, 31))
 
 

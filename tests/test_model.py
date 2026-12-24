@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from landyacht import calibrate, compare, motor, polars, sails, turns, wheels
+from landyacht import calibrate, compare, motor, polars, sails, sandtiger, turns, wheels
 from landyacht import model as m
 from landyacht.kart import load, part_mass, weigh
 
@@ -138,3 +138,12 @@ def test_motor_must_beat_the_drag_of_settled_wheels(setup):
 def test_bigger_wider_or_shared_wheels_sink_less():
     assert wheels.sinkage() == 1
     assert wheels.sinkage(0.55) < 1 and wheels.sinkage(width=0.2) < 1 and 2 * wheels.sinkage(load=0.5) < 1
+
+
+def test_sand_tiger_is_faster_and_sails_in_less_wind():
+    pairs, tries = sandtiger.samples(5)
+    assert tries < 15  # measured sizes alone nearly match what was seen
+    for big, small in pairs:
+        assert big.sail_area == pytest.approx(9.3, abs=1)
+        assert m.min_wind(big, 90) < m.min_wind(small, 90)
+        assert m.steady_speed(big, 15, 90)[0] > m.steady_speed(small, 15, 90)[0]
