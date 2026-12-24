@@ -14,11 +14,14 @@ All keep the current mast, foot height and boom angle limit.
 | 10 cm wider all the way up | 4.2 | +10% | 0.75 (0.50–1.25) | 11 (8–22) | 29 (27–31) | 12 (11–14) | +11% | 13% |
 | fuller top, same foot | 4.3 | +15% | 1.25 (1.00–1.75) | 13 (9–22) | 28 (26–30) | 11 (10–13) | +20% | 12% |
 | square top, same foot | 4.7 | +25% | 2.00 (1.75–2.25) | 19 (12–23) | 28 (26–30) | 11 (10–13) | +33% | 10% |
+| rectangular, today's width | 4.8 | +26% | 2.25 (1.75–2.50) | 20 (12–22) | 28 (26–29) | 11 (10–12) | +37% | 9% |
 | fuller top, foot 10 cm longer | 4.5 | +20% | 1.50 (1.25–2.00) | 15 (10–22) | 28 (26–30) | 11 (10–13) | +24% | 11% |
 | fuller top, foot 20 cm longer | 4.7 | +25% | 2.00 (1.50–2.25) | 19 (11–23) | 28 (26–30) | 11 (10–13) | +29% | 10% |
 | square top, foot 20 cm longer | 5.1 | +35% | 2.50 (2.00–2.75) | 21 (14–23) | 28 (26–30) | 10 (10–12) | +42% | 7% |
-| small jib, 0.75 m² | 4.5 | +20% | 1.50 (1.25–2.00) | 15 (10–24) | 31 (28–32) | 11 (10–13) | +0% | 24% |
-| fuller top, foot 10 cm longer, small jib | 5.3 | +39% | 2.75 (2.25–3.00) | 23 (17–24) | 30 (28–31) | 10 (9–12) | +24% | 19% |
+| jib to 3 m, 0.75 m² | 4.5 | +20% | 1.50 (1.25–2.00) | 15 (10–24) | 31 (28–32) | 11 (10–13) | +0% | 23% |
+| jib to the masthead, 0.75 m² | 4.5 | +20% | 1.75 (1.25–2.00) | 16 (10–24) | 30 (28–32) | 11 (10–13) | +0% | 23% |
+| jib to the masthead, 1.3 m² | 5.1 | +34% | 2.75 (2.25–3.00) | 24 (14–25) | 31 (28–32) | 10 (9–12) | +0% | 26% |
+| fuller top, foot 10 cm longer, jib to 3 m | 5.3 | +39% | 2.75 (2.25–3.00) | 23 (17–24) | 30 (28–31) | 10 (9–12) | +24% | 18% |
 
 The first speeds are for a SW wind along the beach, the worse direction of the two.
 "Load on the mast" is the change in mainsail bending load at its foot in the same
@@ -36,11 +39,19 @@ the jib (see [spinnaker.md](spinnaker.md)). It is most likely to skid in turns.
 | 10 cm wider all the way up | 0.50 (0.25–0.75) | 0.75 (0.50–1.25) | 0.75 (0.50–1.00) |
 | fuller top, same foot | 0.75 (0.50–1.00) | 1.25 (1.00–1.75) | 1.25 (1.00–1.50) |
 | square top, same foot | 1.00 (0.50–1.50) | 2.00 (1.75–2.25) | 2.00 (1.50–2.50) |
+| rectangular, today's width | 1.00 (0.50–1.50) | 2.25 (1.75–2.50) | 2.00 (1.50–2.75) |
 | fuller top, foot 10 cm longer | 1.00 (0.50–1.25) | 1.50 (1.25–2.00) | 1.50 (1.25–2.00) |
 | fuller top, foot 20 cm longer | 1.00 (0.50–1.50) | 2.00 (1.50–2.25) | 1.75 (1.25–2.25) |
 | square top, foot 20 cm longer | 1.25 (0.50–2.00) | 2.50 (2.00–2.75) | 2.25 (2.00–3.25) |
-| small jib, 0.75 m² | 1.00 (0.75–1.50) | 1.50 (1.25–2.00) | 1.50 (1.25–2.00) |
-| fuller top, foot 10 cm longer, small jib | 1.75 (1.25–2.25) | 2.75 (2.25–3.00) | 2.75 (2.25–3.50) |
+| jib to 3 m, 0.75 m² | 1.00 (0.75–1.50) | 1.50 (1.25–2.00) | 1.50 (1.25–2.00) |
+| jib to the masthead, 0.75 m² | 1.25 (0.75–1.50) | 1.75 (1.25–2.00) | 1.75 (1.25–2.25) |
+| jib to the masthead, 1.3 m² | 1.75 (1.50–2.50) | 2.75 (2.25–3.00) | 2.50 (2.00–3.25) |
+| fuller top, foot 10 cm longer, jib to 3 m | 1.75 (1.25–2.25) | 2.75 (2.25–3.00) | 2.75 (2.25–3.50) |
 
 The jib figures are a best case. They ignore the mainsail disturbing it, which
 matters most at 120°, and assume a tight front edge, which needs a strong stay.
+
+The stay's pull is extra to "load on the mast". As a rough sum, with 5% sag at
+15 knots, the jib to 3 m bends the mast forward by about 70 N m at the struts, and
+the 1.3 m² one to the masthead by about 240 N m. Today's sail reaches about
+410 N m, sideways.

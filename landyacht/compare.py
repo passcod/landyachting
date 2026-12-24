@@ -14,7 +14,7 @@ MODS = {
     "current": lambda s: s,
     "sail shortened 31 cm, boom still limited": lambda s: s.but(foot_raise=0.31),
     "boom freed, sail shortened 31 cm": lambda s: s.but(**FREED),
-    "same, but boom only opens to 35°": lambda s: s.but(foot_raise=0.31, boom_max=35.0),
+    "boom freed to 35° only, sail shortened 31 cm": lambda s: s.but(foot_raise=0.31, boom_max=35.0),
     "boom freed, wider sail of the current area": lambda s: s.but(
         **FREED, chord_scale=s.sail_area / s.but(**FREED).sail_area
     ),

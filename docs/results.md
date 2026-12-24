@@ -18,7 +18,7 @@ sail has to be eased. Gusts will do it in less steady wind than this.
 | current | 9.8 (8.8–11.0) | 11.5 (10.2–12.8) | 16.0 (14.5–16.8) | 9 (6–13) | 29 (24–31) | 13.0 (11.0–15.0) |
 | sail shortened 31 cm, boom still limited | 10.2 (9.2–11.5) | 12.5 (11.0–13.8) | 16.8 (15.0–17.5) | 8 (4–11) | 27 (19–29) | 13.0 (12.0–16.0) |
 | boom freed, sail shortened 31 cm | 8.2 (7.2–9.8) | 10.0 (9.2–11.2) | 15.0 (13.8–16.0) | 15 (10–19) | 28 (26–29) | 13.0 (12.0–15.0) |
-| same, but boom only opens to 35° | 9.5 (8.5–10.8) | 10.2 (9.2–12.0) | 15.8 (14.2–16.5) | 13 (6–19) | 28 (26–29) | 13.0 (12.0–15.0) |
+| boom freed to 35° only, sail shortened 31 cm | 9.5 (8.5–10.8) | 10.2 (9.2–12.0) | 15.8 (14.2–16.5) | 13 (6–19) | 28 (26–29) | 13.0 (12.0–15.0) |
 | boom freed, wider sail of the current area | 7.8 (7.0–8.8) | 9.5 (8.8–10.8) | 14.2 (13.0–15.2) | 17 (13–21) | 28 (26–29) | 12.0 (11.0–14.0) |
 | boom freed, 25% more sail | 7.0 (6.5–8.0) | 8.8 (8.2–9.5) | 12.8 (11.8–13.8) | 20 (17–22) | 27 (25–28) | 11.0 (10.0–12.0) |
 | 25% more sail, boom still limited | 8.8 (7.8–9.5) | 9.8 (8.5–11.2) | 14.2 (13.0–15.0) | 19 (10–23) | 29 (27–30) | 11.0 (10.0–13.0) |
@@ -31,7 +31,7 @@ sail has to be eased. Gusts will do it in less steady wind than this.
 |---|---|---|
 | sail shortened 31 cm, boom still limited | -0.8 (-1.2–-0.8) | 0% |
 | boom freed, sail shortened 31 cm | 1.5 (0.8–2.0) | 97% |
-| same, but boom only opens to 35° | 1.2 (0.2–1.8) | 93% |
+| boom freed to 35° only, sail shortened 31 cm | 1.2 (0.2–1.8) | 93% |
 | boom freed, wider sail of the current area | 2.0 (1.2–2.2) | 99% |
 | boom freed, 25% more sail | 2.8 (2.0–3.5) | 100% |
 | 25% more sail, boom still limited | 1.8 (1.2–2.0) | 100% |

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from landyacht import calibrate, compare, sails, turns
+from landyacht import calibrate, compare, polars, sails, turns
 from landyacht import model as m
 from landyacht.kart import load, part_mass, weigh
 
@@ -117,3 +117,13 @@ def test_spinnaker_helps_downwind_but_collapses_upwind(setup):
     kite = setup.but(kite_area=3.0)
     assert m.steady_speed(kite, 12, 144)[0] > m.steady_speed(setup, 12, 144)[0] + 2
     assert m.sail_forces(kite, 12, 40, 3.0)[0][1, 0, 0] <= 0
+
+
+def test_polar_speed_matches_the_fine_grid(setup):
+    for angle in (45, 80, 120, 150):
+        assert polars.speed(setup, 12, angle) == pytest.approx(m.steady_speed(setup, 12, angle)[0], abs=0.8)
+
+
+def test_every_option_is_drawn_once():
+    names = [n for _, _, names in polars.FAMILIES for n in names]
+    assert sorted(names) == sorted(set(polars.OPTIONS) - {"current"})

@@ -18,21 +18,29 @@ TAPER = 1 - (H - FOOT).clip(0) / (HEAD - FOOT)  # 1 at the foot, 0 at the head
 FULLER = np.array([1.25, 1.25, 1.22, 1.12, 0.98, 0.85])
 SQUARE = np.array([1.25, 1.30, 1.30, 1.25, 1.15, 1.05])
 
-# Chords at the heights H, then jib area in m2.
+RECTANGLE = np.full(6, 1.25)
+
+# Jibs: area in m2 and how high they reach. All start 0.5 m up, 1.70 m ahead of the rear axle.
+SMALL, TALL, FULL = (0.75, 3.0), (0.75, 4.85), (1.30, 4.85)
+TACK = (1.70, 0.5)
+
+# Chords at the heights H, then the jib.
 SHAPES = {
-    "current": (NOW, 0),
-    "foot 10 cm longer": (NOW + 0.10 * TAPER, 0),
-    "foot 20 cm longer": (NOW + 0.20 * TAPER, 0),
-    "10 cm wider all the way up": (NOW + 0.10, 0),
-    "fuller top, same foot": (FULLER, 0),
-    "square top, same foot": (SQUARE, 0),
-    "fuller top, foot 10 cm longer": (FULLER + 0.10 * TAPER, 0),
-    "fuller top, foot 20 cm longer": (FULLER + 0.20 * TAPER, 0),
-    "square top, foot 20 cm longer": (SQUARE + 0.20 * TAPER, 0),
-    "small jib, 0.75 m²": (NOW, 0.75),
-    "fuller top, foot 10 cm longer, small jib": (FULLER + 0.10 * TAPER, 0.75),
+    "current": (NOW, None),
+    "foot 10 cm longer": (NOW + 0.10 * TAPER, None),
+    "foot 20 cm longer": (NOW + 0.20 * TAPER, None),
+    "10 cm wider all the way up": (NOW + 0.10, None),
+    "fuller top, same foot": (FULLER, None),
+    "square top, same foot": (SQUARE, None),
+    "rectangular, today's width": (RECTANGLE, None),
+    "fuller top, foot 10 cm longer": (FULLER + 0.10 * TAPER, None),
+    "fuller top, foot 20 cm longer": (FULLER + 0.20 * TAPER, None),
+    "square top, foot 20 cm longer": (SQUARE + 0.20 * TAPER, None),
+    "jib to 3 m, 0.75 m²": (NOW, SMALL),
+    "jib to the masthead, 0.75 m²": (NOW, TALL),
+    "jib to the masthead, 1.3 m²": (NOW, FULL),
+    "fuller top, foot 10 cm longer, jib to 3 m": (FULLER + 0.10 * TAPER, SMALL),
 }
-JIB = ((1.70, 0.5), (1.02, 3.0), (1.10, 0.5))  # tack, head, clew: x forward, z up
 
 
 def total(chords, weight=1.0):
@@ -40,8 +48,9 @@ def total(chords, weight=1.0):
     return ((y[1:] + y[:-1]) / 2 * np.diff(Z)).sum()
 
 
-def reshape(s, chords, jib=0):
-    return s.but(sail_chords=tuple(chords), area=s.area * total(chords) / total(NOW), jib_area=jib)
+def reshape(s, chords, jib=None):
+    s = s.but(sail_chords=tuple(chords), area=s.area * total(chords) / total(NOW))
+    return s.but(jib_area=jib[0], jib_head_z=jib[1]) if jib else s
 
 
 def mast_x(z):
@@ -49,12 +58,20 @@ def mast_x(z):
     return g["mast_x"]["value"] - (np.asarray(z) - g["frame_z"]["value"]) * np.tan(np.radians(g["mast_rake"]["value"]))
 
 
-def balance(chords, jib):
+def jib_corners(jib):
+    """Tack, head and clew as (x forward, z up)."""
+    area, head = jib
+    foot = 2 * area / (head - TACK[1])
+    return TACK, (float(mast_x(head)), head), (TACK[0] - foot, TACK[1])
+
+
+def balance(chords, jib=None):
     """Share of the sails' side force taken by the front wheel, seen from the side."""
     c = np.interp(Z, H, chords)
     main, x_main = total(chords), total(chords, mast_x(Z) - c / 2) / total(chords)
-    x_jib = np.mean([p[0] for p in JIB])
-    return (main * x_main + jib * x_jib) / (main + jib) / _K["geometry"]["wheelbase"]["value"]
+    area = jib[0] if jib else 0
+    x_jib = np.mean([p[0] for p in jib_corners(jib)]) if jib else 0
+    return (main * x_main + area * x_jib) / (main + area) / _K["geometry"]["wheelbase"]["value"]
 
 
 def _score(setup):
@@ -73,9 +90,10 @@ def draw():
     import matplotlib.pyplot as plt
 
     ink, muted, blue = "#191919", "#666666", "#257de0"
-    fig, axes = plt.subplots(1, 4, figsize=(9.6, 6.0), sharey=True)
+    fig, axes = plt.subplots(1, 5, figsize=(11.6, 6.0), sharey=True)
     fig.subplots_adjust(left=0.03, right=0.98, bottom=0.03, top=0.80, wspace=0.02)
-    names = ("foot 20 cm longer", "fuller top, same foot", "square top, foot 20 cm longer", "small jib, 0.75 m²")
+    names = ("foot 20 cm longer", "fuller top, same foot", "square top, foot 20 cm longer",
+             "jib to 3 m, 0.75 m²", "jib to the masthead, 1.3 m²")
     for ax, name in zip(axes, names):
         chords, jib = SHAPES[name]
         for c, colour, width in ((chords, blue, 2), (NOW, muted, 1)):
@@ -87,7 +105,7 @@ def draw():
             elif not jib:
                 ax.fill(x, y, facecolor="none", edgecolor=colour, linewidth=width, joinstyle="round", zorder=3)
         if jib:
-            ax.fill(*zip(*JIB), facecolor="#257de01a", edgecolor=blue, linewidth=2, joinstyle="round", zorder=3)
+            ax.fill(*zip(*jib_corners(jib)), facecolor="#257de01a", edgecolor=blue, linewidth=2, joinstyle="round", zorder=3)
         ax.plot(mast_x([0.3, 4.9]), [0.3, 4.9], color=ink, linewidth=2)
         ax.plot([-0.05, 1.63], [0.3, 0.3], color=ink, linewidth=2)
         for wheel in (0, 2.0):
@@ -113,7 +131,7 @@ def write(jobs=4, count=40):
     for name, (chords, jib) in SHAPES.items():
         got = [r[name] for r in results]
         gain = lambda key: compare.cell([r["current"][key] - r[name][key] for r in results], 2)
-        area = _K["sail"]["area"]["value"] * total(chords) / total(NOW) + jib
+        area = _K["sail"]["area"]["value"] * total(chords) / total(NOW) + (jib[0] if jib else 0)
         load_ratio = total(chords, Z) / total(NOW, Z)
         rows.append([
             name, f"{area:.1f}", f"{100 * (area / _K['sail']['area']['value'] - 1):+.0f}%", gain("15 km/h, kn"),
@@ -145,4 +163,9 @@ the jib (see [spinnaker.md](spinnaker.md)). It is most likely to skid in turns.
 
 The jib figures are a best case. They ignore the mainsail disturbing it, which
 matters most at 120°, and assume a tight front edge, which needs a strong stay.
+
+The stay's pull is extra to "load on the mast". As a rough sum, with 5% sag at
+15 knots, the jib to 3 m bends the mast forward by about 70 N m at the struts, and
+the 1.3 m² one to the masthead by about 240 N m. Today's sail reaches about
+410 N m, sideways.
 """)
