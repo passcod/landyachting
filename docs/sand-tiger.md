@@ -28,15 +28,17 @@ Nothing was tuned to make this yacht go at the right speed, so what its owner ha
 
 | Seen | Model |
 |---|---|
-| From memory, 40–50 km/h in 20 knots or more | about 48 km/h in 20 knots with the wind on the side, 57 with it a little behind |
-| Video, 8 March 2025: roughly 29 km/h (25–33), wind 15 knots or more and square on | about 42 km/h at full power in 15 knots |
+| From memory, 40–50 km/h in 20 knots or more | about 50 km/h in 20 knots with the wind on the side, 59 with it a little behind |
+| Video, 8 March 2025: roughly 29 km/h (25–33), wind 15 knots or more and square on | about 43 km/h at full power in 15 knots |
 
 The video is slower than the model. The yacht may not have been at full power, since the
 pilot was filming, or the model may be somewhat optimistic. It hasn't been sailed much in light wind,
 so the light wind figures are the least tested.
 
-A photo under way shows the boom about 20° out and the top of the sail only about 5° beyond
-that. The Windthrill's sail twists about 45°.
+The sail's twist varies a lot. In one photo under way the boom is about 20° out and the top
+of the sail only about 5° beyond that. In two others, from behind in December 2024, the boom is
+within about 10° of the centreline and the top is 40–50° beyond it, as on the Windthrill.
+The model picks whatever twist works best, up to a limit of 35–55°.
 
 In a second video it turns from Glinks towards Baylys through the wind (a tack), in about 8 seconds.
 
@@ -44,19 +46,19 @@ In a second video it turns from Glinks towards Baylys through the wind (a tack),
 
 ## Against the Windthrill
 
-Medians, with 10th–90th percentile ranges, from 40 plausible yachts (40 drawn).
+Medians, with 10th–90th percentile ranges, from 40 plausible yachts (41 drawn).
 Each figure is for the worse of the two directions along the beach.
 
 | In a SW wind | Sand Tiger | Windthrill |
 |---|---|---|
 | keep going at 8 km/h, kn | 5.8 (5.0–6.5) | 9.8 (8.8–10.8) |
-| 15 km/h, kn | 7.0 (6.0–8.0) | 11.5 (10.5–13.0) |
-| start unaided, kn | 10.5 (8.8–12.5) | 15.8 (14.8–16.8) |
-| wheel can lift, kn | 10.0 (9.0–12.0) | 13.0 (11.0–15.0) |
-| km/h at 8 kn | 22 (15–28) | 4 (1–6) |
-| km/h at 10 kn | 31 (25–35) | 9 (6–13) |
-| km/h at 15 kn | 39 (35–44) | 29 (24–31) |
-| km/h at 20 kn | 44 (34–49) | 33 (30–35) |
+| 15 km/h, kn | 7.0 (6.0–8.0) | 11.5 (10.5–12.8) |
+| start unaided, kn | 10.5 (9.0–12.5) | 15.8 (14.8–16.8) |
+| wheel can lift, kn | 11.0 (9.0–12.0) | 13.0 (11.0–15.0) |
+| km/h at 8 kn | 21 (15–27) | 4 (1–6) |
+| km/h at 10 kn | 30 (24–34) | 10 (6–13) |
+| km/h at 15 kn | 40 (36–43) | 29 (24–31) |
+| km/h at 20 kn | 45 (42–50) | 33 (30–35) |
 
 ![Sand Tiger and Windthrill](sand-tiger-against-windthrill.svg)
 
@@ -66,15 +68,15 @@ Each figure is for the worse of the two directions along the beach.
 
 | Angle to wind | 6 kn | 8 kn | 10 kn | 15 kn | 20 kn |
 |---|---|---|---|---|---|
-| 30° | 0 | 2 | 5 | 12 | 14 |
-| 45° | 3 | 9 | 14 | 23 | 24 |
-| 60° | 7 | 15 | 23 | 31 | 33 |
-| 75° | 10 | 20 | 29 | 38 | 41 |
-| 90° | 12 | 23 | 33 | 43 | 48 |
-| 105° | 10 | 21 | 34 | 47 | 54 |
-| 120° | 6 | 16 | 27 | 49 | 58 |
-| 135° | 4 | 9 | 16 | 42 | 59 |
-| 150° | 3 | 6 | 9 | 20 | 36 |
+| 30° | 0 | 2 | 5 | 12 | 13 |
+| 45° | 3 | 8 | 14 | 22 | 24 |
+| 60° | 7 | 15 | 23 | 30 | 34 |
+| 75° | 10 | 20 | 29 | 37 | 42 |
+| 90° | 11 | 23 | 32 | 43 | 50 |
+| 105° | 9 | 20 | 34 | 46 | 55 |
+| 120° | 6 | 15 | 26 | 49 | 59 |
+| 135° | 4 | 9 | 16 | 41 | 59 |
+| 150° | 3 | 6 | 9 | 20 | 35 |
 | 165° | 3 | 6 | 8 | 15 | 23 |
 | 180° | 3 | 5 | 8 | 14 | 21 |
 
@@ -82,18 +84,18 @@ Each figure is for the worse of the two directions along the beach.
 
 | Wind from | Leg | Sand Tiger | Windthrill |
 |---|---|---|---|
-| S | to Glinks | 12 (9–16) | 5 (2–6) |
-| S | to Baylys | 16 (12–23) | 8 (7–10) |
-| SSW | to Glinks | 27 (24–31) | 16 (10–19) |
+| S | to Glinks | 12 (8–16) | 5 (2–6) |
+| S | to Baylys | 16 (12–22) | 8 (7–10) |
+| SSW | to Glinks | 27 (23–30) | 17 (10–19) |
 | SSW | to Baylys | 39 (29–45) | 11 (9–13) |
-| SW | to Glinks | 36 (32–40) | 23 (14–26) |
-| SW | to Baylys | 40 (36–45) | 19 (12–30) |
-| WSW | to Glinks | 41 (36–45) | 17 (12–30) |
-| WSW | to Baylys | 34 (31–38) | 23 (15–25) |
-| W | to Glinks | 37 (25–44) | 10 (9–12) |
-| W | to Baylys | 25 (22–29) | 15 (9–17) |
+| SW | to Glinks | 36 (32–39) | 23 (14–26) |
+| SW | to Baylys | 40 (36–44) | 22 (13–30) |
+| WSW | to Glinks | 40 (36–44) | 17 (13–30) |
+| WSW | to Baylys | 35 (31–38) | 23 (15–25) |
+| W | to Glinks | 34 (25–43) | 10 (9–12) |
+| W | to Baylys | 25 (21–27) | 15 (9–17) |
 | WNW | to Glinks | 13 (11–18) | 8 (7–9) |
-| WNW | to Baylys | 9 (7–12) | 3 (0–4) |
+| WNW | to Baylys | 9 (6–12) | 3 (0–4) |
 
 ## More sail
 

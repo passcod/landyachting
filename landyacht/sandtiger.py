@@ -41,7 +41,7 @@ def draw(kart, ground, rng):
         head_z=sail["head_z"],
         area=n(sail["area"]),
         boom_max=n(kart["boom"]["max_angle"]),
-        twist_max=float(rng.uniform(5, 30)),  # about 5 in a photo under way; easing the boom tackle allows more
+        twist_max=float(rng.uniform(35, 55)),  # photos under way show about 5, 40 and 50
         kart_mass=float(rng.normal(mass, sd)),
         kart_x=x,
         pilot_mass=n(kart["pilot"]["mass"]),
