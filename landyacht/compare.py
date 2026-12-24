@@ -58,6 +58,56 @@ def score(s):
     }
 
 
+# Foot depth as a fraction of its 1.25 m chord. Upper battens hold the sail flatter.
+DEPTHS = {"flat, 5 cm": 0.04, "medium, 10 cm": 0.08, "full, 18 cm": 0.14}
+
+
+def _depths(setup):
+    out = {}
+    twas = [m.off_wind(h, SW) for h in headings()]
+    for name, d in DEPTHS.items():
+        s = setup.but(depth_min=d, depth_max=d)
+        out[name, "15 km/h, kn"] = max(m.min_wind(s, t, 15) for t in twas)
+        out[name, "start unaided, kn"] = m.breakout_wind(s)
+        for w in (12, 15, 20):
+            out[name, f"km/h at {w} kn"] = min(m.steady_speed(s, w, t)[0] for t in twas)
+        out[name, "wheel can lift, kn"] = tipping_wind(s, twas)
+    return out
+
+
+def depths_report(setups, jobs=4):
+    results = _map(_depths, setups, jobs)
+    metrics = [k for name, k in results[0] if name == next(iter(DEPTHS))]
+    rows = [
+        [name]
+        + [cell([r[name, k] for r in results], 0 if "km/h at" in k else 1, 31 if "lift" in k else None) for k in metrics]
+        for name in DEPTHS
+    ]
+    return table(["Depth at the foot", *metrics], rows)
+
+
+GROUND = ("current", "25% more sail, boom still limited", "50% more sail, boom still limited", "boom freed, 25% more sail")
+
+
+def _ground(setup):
+    twas = [m.off_wind(h, SW) for h in headings()]
+    out = {
+        (name, w): 100 * min(m.drag_limit(MODS[name](setup), w, t) for t in twas)
+        for name in GROUND
+        for w in (8, 10, 12, 15, 20)
+    }
+    out["firm"] = 100 * (setup.c_roll + setup.c_roll_v * 8 / 3.6)
+    return out
+
+
+def ground_report(setups, jobs=4):
+    results = _map(_ground, setups, jobs)
+    winds = (8, 10, 12, 15, 20)
+    rows = [[n] + [cell([r[n, w] for r in results]) for w in winds] for n in GROUND]
+    firm = cell([r["firm"] for r in results])
+    return firm, table(["Setup", *(f"{w} kn" for w in winds)], rows)
+
+
 def _score_all(setup):
     return {name: score(mod(setup)) for name, mod in MODS.items()}
 

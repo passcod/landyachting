@@ -28,7 +28,10 @@ class Setup:
     area: float = 3.79  # of the full, unshortened sail
     foot_raise: float = 0.0  # sail taken out at the foot, metres
     chord_scale: float = 1.0  # a wider sail on the same mast
-    cl_max: float = 1.25
+    cl_max: float = 1.1  # of a flat sail; depth adds to it
+    depth_lift: float = 4.0  # extra maximum lift per unit of depth/chord
+    depth_min: float = 0.04  # flattest foot: 5 cm deep, as a fraction of chord
+    depth_max: float = 0.14  # fullest foot: 15-20 cm
     cd_0: float = 0.06
     boom_max: float = 20.0  # degrees each side
     twist_max: float = 45.0  # how far the head can open beyond the boom, degrees
@@ -83,20 +86,25 @@ class Setup:
         return self.strips()[1].sum()
 
 
-def coefficients(alpha, aspect, cl_max, cd_0):
+def coefficients(alpha, aspect, cl_max, cd_0, depth=0.0, depth_lift=4.0):
     """Lift and drag of a thin sail from luffing, through stall, to square-on.
 
-    `alpha` is in degrees. Below zero the sail just flaps.
+    `alpha` is in degrees. Below zero the sail just flaps. `depth` is the sail's
+    curve as a fraction of its chord. A deeper sail lifts more at a given angle and
+    stalls at a higher lift, but drags more and starts to flap sooner.
     """
     alpha = np.maximum(alpha, 0.0)
     r = np.radians(alpha)
     slope = 0.11 / (1 + 2 / aspect)
-    cl_a = np.minimum(slope * alpha, cl_max)
-    cd_a = cd_0 + cl_a**2 / (np.pi * aspect * 0.8)
-    normal = 1.2 * np.sin(r)
+    top = cl_max + depth_lift * depth
+    offset = 115 * depth  # degrees; thin circular arc
+    fills = np.clip(alpha / (50 * depth + 1e-6), 0, 1)
+    cl_a = np.minimum(slope * (alpha + offset), top) * fills
+    cd_a = cd_0 + 2.5 * depth**2 + cl_a**2 / (np.pi * aspect * 0.8)
+    normal = 1.2 * (1 + depth) * np.sin(r)
     cl_s = 1.35 * normal * np.cos(r)
     cd_s = cd_0 + normal * np.sin(r)
-    stall = cl_max / slope + 7
+    stall = cl_max / slope + 7  # much the same angle at any depth
     w = 1 / (1 + np.exp(-(alpha - stall) / 3))
     return cl_a * (1 - w) + cl_s * w, cd_a * (1 - w) + cd_s * w
 
@@ -120,12 +128,14 @@ def aero(s, wind_kn, twa, v):
         return 0.5 * RHO * (along**2 + across**2), np.arctan2(across, along)
 
     q, beta = apparent(z)  # speed x strip
-    boom = np.linspace(0, s.boom_max, 13)
-    tw = np.linspace(0, s.twist_max, 6)
-    trim = (boom[:, None, None] + tw[None, :, None] * twist).reshape(-1, len(z))
-    alpha = np.degrees(beta)[:, None, :] - trim[None]
+    boom = np.linspace(0, s.boom_max, 9)
+    tw = np.linspace(0, s.twist_max, 5)
+    foot_depth = np.linspace(s.depth_min, s.depth_max, 1 if s.depth_min == s.depth_max else 3)
+    boom, tw, foot_depth = (a.reshape(-1, 1) for a in np.meshgrid(boom, tw, foot_depth))
+    depth = foot_depth * (1 - 0.6 * twist)  # the battens hold the upper sail flatter
+    alpha = np.degrees(beta)[:, None, :] - (boom + tw * twist)[None]
     aspect = (s.head_z - s.foot_z - s.foot_raise) ** 2 / area.sum()
-    cl, cd = coefficients(alpha, aspect, s.cl_max, s.cd_0)
+    cl, cd = coefficients(alpha, aspect, s.cl_max, s.cd_0, depth[None], s.depth_lift)
     sb, cb = np.sin(beta)[:, None], np.cos(beta)[:, None]
     qa = (q * area)[:, None]
     drive = (qa * (cl * sb - cd * cb)).sum(-1)
@@ -182,6 +192,12 @@ def min_wind(s, twa, target_kmh=8.0, slope=0.0, v0=PUSH):
     return first_wind(lambda w: (net_force(s, w, twa, v, slope)[0] > 0).all())
 
 
+def drag_limit(s, wind_kn, twa, target_kmh=8.0):
+    """Most ground drag, as a fraction of weight, the kart can hold `target_kmh` through."""
+    v = target_kmh / 3.6
+    return max(aero(s, wind_kn, twa, v)[0][0] / (s.mass * G), 0.0)
+
+
 def breakout_wind(s, slope=0.0):
     """Least wind (knots) that starts the kart from a fresh stop, unaided."""
     needed = s.mass * G * (s.c_break + slope)
@@ -189,13 +205,15 @@ def breakout_wind(s, slope=0.0):
 
 
 def coast_distance(s, v0, slope=0.0):
-    """How far (m) a push carries the kart with no wind."""
+    """How far (m) a push carries the kart with no wind, or inf if it doesn't stop."""
     x, v, dt = 0.0, v0, 0.05
-    while v > 0 and x < 500:
+    for _ in range(int(120 / dt)):
+        if v <= 0:
+            return x
         drag = 0.5 * RHO * s.cda * v * v + s.mass * G * (s.c_roll + s.c_roll_v * v + slope)
         v -= drag / s.mass * dt
         x += max(v, 0) * dt
-    return x
+    return float("inf")
 
 
 def off_wind(heading, wind_from):

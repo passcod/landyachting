@@ -25,8 +25,10 @@ both those figures and the videos.
 
 | Observation | Model |
 |---|---|
-| With a pilot, it starts being fun at 11–12 knots | reaches 15 km/h at about 12.5 knots (11–13) |
-| 20 July 2024: 24–34 km/h, from two photos 2 s apart, in 21 knots gusting 30. Speed was being held back, and gusts could tip a kart | 34–39 km/h at full power |
+| With a pilot, it starts being fun at 11–12 knots | reaches 15 km/h at about 11.5 knots (10–13) |
+| 20 July 2024: 24–34 km/h, from two photos 2 s apart, in 21 knots gusting 30. Speed was being held back, and gusts could tip a kart | somewhat faster at full power |
+| At speed, a wheel often lifts | full power can lift a wheel from about 13 knots (11–15) |
+| Pilots set a full sail in light wind and a flat one in strong wind | the same, see below |
 | In light wind, sailing back up the beach is impossible | going up needs several knots more than going down |
 
 ## Background
@@ -39,3 +41,30 @@ both those figures and the videos.
 - They currently go in SSW to SW winds.
 - Tyres are run slightly soft. The wheel centres are sun-damaged and are the
   next part due for replacement.
+
+## Sail depth
+
+The pilots change the sail's curve. Pulled flat for strong wind, it is still about
+5 cm deep near the boom. In light wind they let it fill to 15–20 cm. The battens
+hold the upper sail flatter. In the model this is 4–16% of the chord at the foot,
+falling to 40% of that higher up, and the simulated pilot picks the best depth.
+
+The upper-sail figure is a guess, and so is how much maximum lift grows with depth;
+the second is one of the calibrated unknowns.
+
+## Sand across the beach
+
+- Top of the beach: loose, dry sand with the most drag.
+- Middle: the firmest, but it varies with how wet it is. The model is calibrated on this.
+- Bottom: surface water adds a lot of drag, and deeper water stops the kart.
+
+In strong wind, driving up into the loose sand is the safe way to slow down.
+At speed, a foot on the ground isn't an option. A kart that can sail through
+softer sand is therefore also harder to stop, which matters for bigger sails.
+
+## Turning
+
+Karts can tip in a turn taken too fast. The model doesn't include turning, but a
+rough sum shows the size of it. A turn at 0.45 g, such as 15 km/h around a 4 m
+radius, uses about a third of the kart's resistance to tipping. That would let
+a wheel lift in about 20% less wind than when going straight.

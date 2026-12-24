@@ -3,7 +3,7 @@
 > **Not recommended as a first step.** This looked like a gain of about 3 knots
 > until a video showed how far the sail twists. The upper sail already opens
 > about 45° beyond the boom, so most of it isn't held back by the struts. With
-> that measured, the gain is about 1 knot (see [results](results.md)), and it is
+> that measured, the gain is about 1–1.5 knots (see [results](results.md)), and it is
 > slightly worse sailing closer to the wind.
 
 ## The problem

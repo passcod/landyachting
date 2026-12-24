@@ -40,6 +40,15 @@ def test_coefficients_limits():
     assert cl[3] == pytest.approx(0, abs=0.01) and cd[3] == pytest.approx(1.26, abs=0.02)
 
 
+def test_deeper_sail_lifts_more_and_drags_more():
+    cl, cd = zip(*(m.coefficients(np.array([10.0]), 4.0, 1.1, 0.06, d) for d in (0.0, 0.04, 0.14)))
+    assert cl[0] < cl[1] < cl[2] and cd[0] < cd[1] < cd[2]
+
+
+def test_coasting_ends_even_when_slope_cancels_drag(setup):
+    assert m.coast_distance(setup, 1.5, -(setup.c_roll + 0.001)) == float("inf")
+
+
 def test_no_wind_means_no_drive(setup):
     assert m.steady_speed(setup, 0.01, 90)[0] == 0
     assert m.min_wind(setup, 0) == float("inf")  # can't sail straight into it

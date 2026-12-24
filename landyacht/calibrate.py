@@ -63,7 +63,9 @@ def draw(kart, rng):
         foot_z=sail["foot_z"],
         head_z=sail["head_z"],
         area=n(sail["area"]),
-        cl_max=rng.uniform(1.0, 1.5),
+        cl_max=rng.uniform(0.85, 1.25),
+        depth_lift=rng.uniform(2.0, 6.0),
+        depth_max=rng.uniform(0.12, 0.16),
         cd_0=rng.uniform(0.04, 0.10),
         boom_max=n(kart["boom"]["max_angle"]),
         twist_max=rng.uniform(35, 52),  # measured: about 45, docs/videos.md
@@ -121,7 +123,7 @@ def _worker(args):
     return [d for d in (draw(kart, rng) for _ in range(tries)) if agrees(*d)]
 
 
-def run(tries=24000, jobs=4, seed=1):
+def run(tries=36000, jobs=4, seed=1):
     from concurrent.futures import ProcessPoolExecutor
 
     chunks = 16

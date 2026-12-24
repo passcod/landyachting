@@ -19,7 +19,7 @@ Needs Python 3.11 or later.
 ```sh
 pip install -e '.[dev]'
 python -m landyacht weight     # weight estimate, part by part
-python -m landyacht calibrate  # refit to the observations (about two minutes)
+python -m landyacht calibrate  # refit to the observations (about a minute)
 python -m landyacht report     # rewrite docs/results.md (about a minute)
 pytest
 ```
@@ -32,7 +32,7 @@ When a real measurement replaces a guess, edit `data/windthrill.toml`, then run
 
 1. The sail is split into eight horizontal strips. Each sees its own wind, since
    wind is weaker near the ground, and its own angle, since the sail twists.
-2. For each kart speed, the model picks the boom angle and twist that give the
+2. For each kart speed, the model picks the boom angle, twist and sail depth that give the
    most drive without lifting a wheel.
 3. The kart settles where drive equals rolling drag, air drag and slope.
 4. Unknowns such as sand drag are drawn at random from plausible ranges, and
@@ -44,5 +44,5 @@ When a real measurement replaces a guess, edit `data/windthrill.toml`, then run
 - Strength. It says nothing about whether the mast, struts or wheels can take
   more load.
 - Sinking while parked. "Start unaided" is for a fresh stop only.
-- Sideways sliding, gusts, and the gravity load shifting between wheels.
+- Turning, sideways sliding, gusts, and the gravity load shifting between wheels.
 - Exact sail shape. Lift and drag curves are generic ones for a thin sail.
