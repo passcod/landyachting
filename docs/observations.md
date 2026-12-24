@@ -71,7 +71,7 @@ None of this was used for calibration. Results are in [turns.md](turns.md).
 | Light-wind turns are about 5 m across and take about 2 s | about 2–3 s |
 | Fast turns are 10–15 m across, with the wheels sliding | steering as hard as in light wind, but from about 33 km/h, slides out to 8–13 m |
 | In light wind, gybing keeps speed better | yes; wide tacks at 10 knots sometimes stop |
-| In stronger wind, tacking slows the kart, which makes it safer | yes; it leaves the turn slower than after a gybe |
+| In stronger wind, tacking slows the kart, which makes it safer | only slightly: 0–2 km/h slower than after a gybe, since sliding does most of the slowing |
 | Strong-wind turns take less than 1 s | not for a whole half turn, which would need over 3 g. It fits the nose swinging round, which happens faster than the path turns when sliding |
 
 Karts can tip in a turn taken too fast. As a rough sum, a turn at 0.45 g, such as
