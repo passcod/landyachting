@@ -39,6 +39,12 @@ OBSERVATIONS = {
         Observation("breakout_empty", 7, 10.5, "kn"),
         # "5 knots might be all that's needed to keep the cart rolling when it's empty"
         Observation("rolling_empty", 3, 7, "kn"),
+        # Two videos with measured speeds, on days with archived weather (docs/videos.md).
+        # Each is the wind at which the model does that speed.
+        # 26 January 2026: 44 km/h; archive 17-19 knots, gusts 25.
+        Observation("video_fast", 16, 26, "kn"),
+        # 8 March 2025: 19 km/h; archive 8-10 knots, gusts 14.
+        Observation("video_slow", 8, 14.5, "kn"),
     )
 }
 
@@ -60,7 +66,7 @@ def draw(kart, rng):
         cl_max=rng.uniform(1.0, 1.5),
         cd_0=rng.uniform(0.04, 0.10),
         boom_max=n(kart["boom"]["max_angle"]),
-        twist_max=rng.uniform(0, 35),
+        twist_max=rng.uniform(35, 52),  # measured: about 45, docs/videos.md
         kart_mass=float(rng.normal(mass, mass_sd)),
         kart_x=x,
         pilot_mass=n(kart["pilot"]["mass"]),
@@ -68,9 +74,9 @@ def draw(kart, rng):
         wheelbase=n(g["wheelbase"]),
         track=n(g["track"]),
         cda=rng.uniform(0.4, 1.0),
-        c_roll=rng.uniform(0.004, 0.045),
-        c_roll_v=rng.uniform(0.0, 0.012),
-        c_break=rng.uniform(0.04, 0.16),
+        c_roll=rng.uniform(0.005, 0.026),
+        c_roll_v=rng.uniform(0.0, 0.015),
+        c_break=rng.uniform(0.04, 0.18),
         z0=float(np.exp(rng.uniform(np.log(0.0002), np.log(0.003)))),
     )
     site = {
@@ -90,6 +96,16 @@ def observe(setup, site):
     empty = setup.but(pilot_mass=0.0, cda=setup.cda * 0.5)
     yield "breakout_empty", m.breakout_wind(empty)
     yield "rolling_empty", m.min_wind(empty, 90, target_kmh=4, v0=4 / 3.6)
+    yield "video_slow", wind_for(setup, 19, 90, np.arange(6, 16, 0.5))
+    yield "video_fast", wind_for(setup, 44, 118, np.arange(12, 31))
+
+
+def wind_for(setup, speed, twa, winds):
+    """Least wind (knots) that gives `speed` km/h, or inf."""
+    for w in winds:
+        if m.steady_speed(setup, w, twa)[0] >= speed:
+            return float(w)
+    return float("inf")
 
 
 def agrees(setup, site):

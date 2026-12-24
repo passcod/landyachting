@@ -71,3 +71,8 @@ def test_fun_threshold_not_used_in_calibration(samples):
     """Owners: with a pilot it 'starts being fun' at 11-12 knots. Not fitted to."""
     winds = [compare.score(s)["15 km/h, kn"] for s, _ in samples[:30]]
     assert 10.5 <= np.median(winds) <= 12.5
+
+
+def test_wheel_lift_not_used_in_calibration(samples):
+    """Owners: a wheel often lifts at speed, and 15-20 knots is when it gets very fast."""
+    assert 12 <= np.median([compare.score(s)["wheel can lift, kn"] for s, _ in samples[:15]]) <= 18

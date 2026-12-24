@@ -37,8 +37,8 @@ def headings():
     return there, there + 180
 
 
-def overpowered_wind(s, twas):
-    """Least wind (knots) at which every trim lifts a wheel at the settled speed."""
+def tipping_wind(s, twas):
+    """Least wind (knots) at which full power would lift a wheel at the settled speed."""
     for w in np.arange(8, 30.1, 1.0):
         if any(m.steady_speed(s, w, t)[1] for t in twas):
             return float(w)
@@ -54,7 +54,7 @@ def score(s):
         "start unaided, kn": m.breakout_wind(s),
         "km/h at 10 kn": min(m.steady_speed(s, 10, t)[0] for t in twas),
         "km/h at 15 kn": min(m.steady_speed(s, 15, t)[0] for t in twas),
-        "wheel lifts, kn": overpowered_wind(s, twas),
+        "wheel can lift, kn": tipping_wind(s, twas),
     }
 
 
@@ -106,7 +106,7 @@ def mods_report(setups, jobs=4):
     rows = [
         [name]
         + [
-            cell([r[name][k] for r in results], 0 if "km/h at" in k else 1, 31 if "lifts" in k else None)
+            cell([r[name][k] for r in results], 0 if "km/h at" in k else 1, 31 if "lift" in k else None)
             for k in metrics
         ]
         for name in MODS

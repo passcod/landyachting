@@ -30,15 +30,15 @@ class Setup:
     chord_scale: float = 1.0  # a wider sail on the same mast
     cl_max: float = 1.25
     cd_0: float = 0.06
-    boom_max: float = 18.5  # degrees each side
-    twist_max: float = 15.0  # how far the head can open beyond the boom, degrees
+    boom_max: float = 20.0  # degrees each side
+    twist_max: float = 45.0  # how far the head can open beyond the boom, degrees
     # kart and pilot
     kart_mass: float = 21.0
     kart_x: float = 0.7
     pilot_mass: float = 80.0
     pilot_x: float = 0.20
     wheelbase: float = 2.0
-    track: float = 1.43
+    track: float = 1.72
     cda: float = 0.7  # drag area of pilot, frame and mast, m2
     # ground
     c_roll: float = 0.016  # rolling drag / weight
@@ -46,7 +46,7 @@ class Setup:
     c_break: float = 0.09  # drag / weight to leave a freshly settled stop
     # wind
     z0: float = 0.0007  # roughness length of flat wet sand, m
-    wind_z: float = 2.0  # height that wind speeds refer to, m
+    wind_z: float = 10.0  # height that wind speeds refer to, m: as in forecasts
 
     @property
     def mass(self):
@@ -102,11 +102,12 @@ def coefficients(alpha, aspect, cl_max, cd_0):
 
 
 def aero(s, wind_kn, twa, v):
-    """Best forward force (N) at each speed `v`, and whether it needs a wheel up.
+    """Best forward force (N) at each speed `v`, and whether tipping limits it.
 
     `twa` is the angle between the heading and where the wind comes from.
-    Returns (force, over), where force includes air drag on pilot and frame.
-    If every trim would lift a wheel, the least-tipping trim is used and `over` is set.
+    Returns (force, limited), where force includes air drag on pilot and frame.
+    `limited` is set where the most powerful trim would lift a wheel, so the pilot has
+    to ease. If every trim would lift one, the least-tipping trim is used.
     """
     v = np.atleast_1d(np.asarray(v, float))
     z, area, twist = s.strips()
@@ -131,25 +132,26 @@ def aero(s, wind_kn, twa, v):
     heel = (qa * (cl * cb + cd * sb) * z).sum(-1)
 
     ok = heel <= s.righting_moment
-    over = ~ok.any(axis=1)
+    rows = np.arange(len(v))
+    limited = ~ok[rows, drive.argmax(axis=1)]
     best = np.where(ok, drive, -np.inf).argmax(axis=1)
-    best = np.where(over, heel.argmin(axis=1), best)
-    drive = drive[np.arange(len(v)), best]
+    best = np.where(ok.any(axis=1), best, heel.argmin(axis=1))
+    drive = drive[rows, best]
 
     q_b, beta_b = apparent(np.array([0.7]))
-    return drive - (q_b * s.cda * np.cos(beta_b))[:, 0], over
+    return drive - (q_b * s.cda * np.cos(beta_b))[:, 0], limited
 
 
 def net_force(s, wind_kn, twa, v, slope=0.0):
     """Force left over for acceleration, N. `slope` is positive uphill."""
     v = np.atleast_1d(np.asarray(v, float))
-    force, over = aero(s, wind_kn, twa, v)
-    return force - s.mass * G * (s.c_roll + s.c_roll_v * v + slope), over
+    force, limited = aero(s, wind_kn, twa, v)
+    return force - s.mass * G * (s.c_roll + s.c_roll_v * v + slope), limited
 
 
 def steady_speed(s, wind_kn, twa, slope=0.0, v0=PUSH):
-    """Speed (km/h) the kart settles at after a push, and whether a wheel lifts."""
-    net, over = net_force(s, wind_kn, twa, V_GRID, slope)
+    """Speed (km/h) the kart settles at after a push, and whether tipping limits it."""
+    net, limited = net_force(s, wind_kn, twa, V_GRID, slope)
     i = int(round(v0 / 0.1))
     if net[i] > 0:
         stops = np.nonzero(net[i:] <= 0)[0]
@@ -157,7 +159,7 @@ def steady_speed(s, wind_kn, twa, slope=0.0, v0=PUSH):
     else:
         goes = np.nonzero(net[: i + 1] > 0)[0]
         i = goes[-1] if len(goes) else 0
-    return V_GRID[i] * 3.6, bool(over[i])
+    return V_GRID[i] * 3.6, bool(limited[i])
 
 
 WINDS = np.arange(2.0, 25.01, 0.25)

@@ -1,11 +1,17 @@
 # Raising the boom above the struts
 
+> **Not recommended as a first step.** This looked like a gain of about 3 knots
+> until a video showed how far the sail twists. The upper sail already opens
+> about 45° beyond the boom, so most of it isn't held back by the struts. With
+> that measured, the gain is about 1 knot (see [results](results.md)), and it is
+> slightly worse sailing closer to the wind.
+
 ## The problem
 
 The boom hangs below the strut collar, so it swings out only until it hits a
 strut: 17–20° each side. With the wind from the side or behind, the sail can't
-be let out far enough. Below a certain speed it is stalled, and pushes the kart
-sideways more than forwards.
+be let out far enough. Below a certain speed its lower part is stalled, and
+pushes the kart sideways more than forwards.
 
 Lowering the boom wouldn't help. The struts run in straight lines from the
 mast, so the boom meets them at nearly the same angle at any height below the
@@ -23,12 +29,10 @@ the frame, and 35° would need them about 1.5 m apart.
 
 Rolling the foot around the boom doesn't work: the mainsheet runs along it.
 
-## What decides whether it's worth it
+## When it would make sense
 
-- **How far the boom really opens.** The results assume 50°. A trial that
-  reaches only 25° would gain very little.
-- **How much the sail twists.** The more it already opens at the top, the less
-  there is to gain.
+As part of a new sail. The gain is larger if the sail keeps its full area or
+grows, since shortening the current one gives away about 1 knot by itself.
 
 ## Check before sailing it
 

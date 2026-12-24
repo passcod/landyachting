@@ -19,22 +19,29 @@ long and to end some 20 cm above the collar, so **either the stub is nearer
 These gave the sail, mast, boom, wheelbase and strut collar height. The two
 photos agree on the wheelbase within 6 cm (1.97 and 2.03 m).
 
-In one, the upper sail is visibly open further than the boom, by perhaps
-20–30°. That twist partly makes up for the boom limit, and is the largest
-uncertainty in the results.
+The sail's twist is measured in [videos.md](videos.md).
+
+## Front view
+
+Both karts are seen almost head-on, so the rear wheels give their own scale:
+
+| | Blue kart | Orange kart |
+|---|---|---|
+| Rear track | 1.73 m | 1.74–1.80 m |
+| Frame width at the axle | 0.87 m | not measured |
+
+The model uses 1.72 m, allowing for tyres sitting slightly in the sand.
 
 ## Kart tipped on its side
 
-This is close to a view from above. A camera position was fitted to twelve
-points on the frame, axle, struts and boom, then refitted leaving points out:
+A camera position was fitted to points on the frame, axle, struts and boom. This
+puts the boom at **20°** when it rests against the strut.
 
-| | Result | Spread |
-|---|---|---|
-| Rear track | 1.43 m | 1.37–1.46 |
-| Frame width at the axle | 0.75 m | 0.71–0.77 |
-| Boom angle against the strut | 20° | 18.8–20.5 |
-
-The mast base didn't fit and was left out; the plates hide it.
+An earlier version of this page used the same photo for the track and got
+1.43 m, which was wrong: the photo can't tell a narrow kart from a wider one
+tilted away from the camera. The boom angle hardly depends on that. It stays at
+20° when the fit is given the width from the front view, and the strut geometry
+also gives about 20°.
 
 ## Beach
 

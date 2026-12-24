@@ -8,7 +8,8 @@ wind, and in more wind directions.
 - [Results](docs/results.md): current performance, modifications, wind directions
 - [Observations](docs/observations.md): what the owners have seen, and how each point is used
 - [Measurements](docs/measurements.md): where the dimensions come from
-- [Raising the boom](docs/raising-the-boom.md): the most promising modification so far
+- [Videos](docs/videos.md): measured speeds, and how far the sail twists
+- [Raising the boom](docs/raising-the-boom.md): a modification that gains less than first thought
 - [`data/windthrill.toml`](data/windthrill.toml): every dimension and part, with its uncertainty
 
 ## Using it
@@ -18,7 +19,7 @@ Needs Python 3.11 or later.
 ```sh
 pip install -e '.[dev]'
 python -m landyacht weight     # weight estimate, part by part
-python -m landyacht calibrate  # refit to the observations (about a minute)
+python -m landyacht calibrate  # refit to the observations (about two minutes)
 python -m landyacht report     # rewrite docs/results.md (about a minute)
 pytest
 ```

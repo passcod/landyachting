@@ -11,16 +11,22 @@ No beach tests are needed: the model is calibrated on what the owners already kn
 | In 15 knots, the pilot can sit in the kart and start from there | 12.5–17 knots |
 | Empty, it takes off from a stop at 8–9 knots | 7–10.5 knots |
 | Empty, it probably keeps rolling at about 5 knots | 3–7 knots |
+| Video: 44 km/h with the wind well behind the beam, 17–19 knots gusting 25 | 16–26 knots |
+| Video: 19 km/h with the wind square on, 8–10 knots gusting 14 | 8–14.5 knots |
 
 The ranges are wide on purpose. The wind figures are estimates, and the wind
 varies across the beach: it can be 10 knots by the water and 7 near the dunes.
+
+All winds are taken as 10 m winds, like a forecast. Treating the owners' figures
+as wind at 2 m on the beach was tried first, and hardly anything could then match
+both those figures and the videos.
 
 ## Not used, so they check the model
 
 | Observation | Model |
 |---|---|
-| With a pilot, it starts being fun at 11–12 knots | reaches 15 km/h at about 11.5 knots |
-| At speed, it often tilts until a wheel leaves the sand | no trim keeps both wheels down from about 15 knots |
+| With a pilot, it starts being fun at 11–12 knots | reaches 15 km/h at about 12.5 knots (11–13) |
+| 20 July 2024: 24–34 km/h, from two photos 2 s apart, in 21 knots gusting 30. Speed was being held back, and gusts could tip a kart | 34–39 km/h at full power |
 | In light wind, sailing back up the beach is impossible | going up needs several knots more than going down |
 
 ## Background

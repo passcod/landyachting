@@ -9,8 +9,8 @@
 
 [geometry]
 wheelbase        = { value = 2.00, sd = 0.05, source = "photo" }
-track            = { value = 1.43, sd = 0.04, source = "photo" }  # rear wheel centres
-frame_width      = { value = 0.75, sd = 0.02, source = "photo" }  # at the rear axle
+track            = { value = 1.72, sd = 0.05, source = "photo" }  # rear wheel centres
+frame_width      = { value = 0.87, sd = 0.03, source = "photo" }  # at the rear axle
 frame_apex_x     = { value = 1.63, sd = 0.04, source = "photo" }
 frame_z          = { value = 0.25, sd = 0.03, source = "photo" }
 wheel_diameter   = { value = 0.405, sd = 0.01, source = "guess" } # 4.00-8 tyre; sets the photo scale
@@ -30,8 +30,8 @@ head_z  = 4.88
 area    = { value = 3.79, sd = 0.18, source = "photo" }  # chords are scaled to match
 
 [boom]
-# Limit each side. The struts stop it. Owner: 35-40 degrees in total.
-max_angle = { value = 18.5, sd = 1.0, source = "owner" }
+# Limit each side. The struts stop it. Owner: 35-40 degrees in total; photos give 20 each side.
+max_angle = { value = 20.0, sd = 1.5, source = "photo" }
 
 [pilot]
 mass = { value = 80.0, sd = 5.0, source = "owner" }  # 70-90 kg
@@ -60,7 +60,7 @@ name = "rear axle tube"
 shape = "tube"
 od = 0.040
 wall = 0.0025
-length = 0.79
+length = 0.91
 material = "aluminium"
 x = 0.0
 z = 0.22
@@ -71,7 +71,7 @@ name = "axle shafts"
 shape = "tube"
 od = 0.030
 wall = 0.003
-length = 0.60
+length = 0.72
 count = 2
 material = "carbon"
 x = 0.0
